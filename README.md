@@ -9,7 +9,7 @@ Workflow editorial mingguan untuk mengubah berita properti terbaru menjadi draft
 | [Prompt ekstraksi](prompts/extract.txt) · [Prompt penulisan](prompts/draft.txt) · [Prompt review](prompts/review.txt) | Instruksi yang dipakai untuk membuat dan menilai contoh. |
 | [Rekaman replay](examples/recording.json) · [Laporan edisi](examples/edition.json) · [Laporan uji cakupan](examples/scope-audit.json) | Input yang dikirim ke model, respons terstruktur, rujukan fakta, dan hasil pemeriksaan. |
 
-Contoh publik menggunakan berita aktual dan respons ChatGPT yang direkam pada setiap tahap. Mode replay menjalankan kembali validasi dan keputusan dari rekaman itu. Jalur otomatis mengambil sumber baru dan memanggil Gemini API setelah `GEMINI_API_KEY` tersedia.
+Edisi replay merekam respons ChatGPT atas berita aktual. Imbauan editor serta pengujian ulangnya dapat diperiksa tanpa kredensial. Jalur otomatis mengambil sumber baru dan memanggil Gemini API. Prompt edisi replay tersedia pada [versi awal repo](https://github.com/ilhmnra/rumah123-weekly-ig/tree/79c4247/prompts).
 
 ## Cara kerja
 
@@ -48,5 +48,9 @@ python -m weekly_ig review-scope --edition examples/edition.json --out dist/live
 ## Temuan saat membangun
 
 Indeks PKP memuat tanggal publikasi serta tanggal pelaporan di judul. Parser awal bisa mengambil 2 Desember dari judul rilis penyaluran KPP yang terbit 3 Desember. Parser sekarang membaca metadata kartu dan kasus ini punya uji regresi.
+
+Run pertama berhenti saat kedua sumber timeout. Saya menambah satu percobaan ulang dengan waktu tunggu lebih panjang. Run berikutnya mengambil kedua sumber dan membuat dua draft, tetapi koneksi ke reviewer Gemini habis waktu. Saya memperpanjang waktu tunggu API, menurunkan tingkat reasoning pada model bawaan, dan membuat workflow melaporkan reviewer yang gagal sebagai `model_unavailable`. Draft tetap ditahan hingga ada keputusan review. [Run pertama](https://github.com/ilhmnra/rumah123-weekly-ig/actions/runs/47572127086) · [Run kedua](https://github.com/ilhmnra/rumah123-weekly-ig/actions/runs/47572307819)
+
+Pada run selanjutnya, reviewer menyetujui angka penyaluran nasional, tetapi pemeriksaan manusia menemukan caption menyebutnya penyerapan anggaran dan menutup dengan pertanyaan tentang rumah subsidi. Rilis membedakan penyaluran KPP dan sosialisasi KPR FLPP. Saya memperjelas aturan untuk jenis dana, perbandingan antarperiode, dan nama program di kedua prompt. [Run sebelum perbaikan prompt](https://github.com/ilhmnra/rumah123-weekly-ig/actions/runs/47573100623) · [Rilis Kementerian PKP](https://pkp.go.id/berita/detail/hingga-2-desember-2026-realisasi-penyaluran-kredit-program-perumahan-secara-nasional-capai-rp-3205-triliun)
 
 Pada contoh KPR, ringkasan RSS menyederhanakan dua kategori penghasilan menjadi Rp20–25 juta. Review otomatis lolos terhadap ringkasan tersebut. Pemeriksaan halaman lengkap menemukan bahwa nominalnya berlaku untuk kategori pemohon berbeda. Catatan editorial menahan draft itu untuk diperjelas. Perbaikan berikutnya adalah mengambil paragraf relevan dari halaman artikel sebelum mengekstrak fakta yang menyangkut syarat pengajuan. [Catatan editorial](examples/editorial-check.md)
