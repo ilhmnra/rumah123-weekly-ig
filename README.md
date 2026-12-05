@@ -4,12 +4,12 @@ Workflow editorial mingguan untuk mengubah berita properti terbaru menjadi draft
 
 | Mulai dari sini | Isi |
 | --- | --- |
-| [Contoh edisi](examples/edition.md) | Dua paket draft dari berita yang diambil pada 6 Desember 2026. Post penyaluran KPP adalah contoh utama. |
-| [Keputusan editorial](examples/editorial-check.md) | Satu klaim nasional lolos. Ketika lokasi diubah menjadi Jakarta dengan angka yang sama, AI menahan draft. Ada juga temuan pemeriksaan manusia pada draft KPR. |
+| [Edisi Gemini untuk editor](examples/live/edition.md) | Caption, empat slide, dan bukti dari run otomatis yang berhasil pada 6 Desember 2026. |
+| [Uji cakupan otomatis](examples/live/scope-audit.md) | Dalam run yang sama, Gemini menahan klaim Jakarta dengan angka yang sama karena sumbernya berskala nasional. |
 | [Prompt ekstraksi](prompts/extract.txt) · [Prompt penulisan](prompts/draft.txt) · [Prompt review](prompts/review.txt) | Instruksi yang dipakai untuk membuat dan menilai contoh. |
-| [Rekaman replay](examples/recording.json) · [Laporan edisi](examples/edition.json) · [Laporan uji cakupan](examples/scope-audit.json) | Input yang dikirim ke model, respons terstruktur, rujukan fakta, dan hasil pemeriksaan. |
+| [Edisi ChatGPT untuk replay](examples/edition.md) · [Rekaman replay](examples/recording.json) · [Keputusan editorial](examples/editorial-check.md) | Input, respons awal, dan contoh penahanan oleh editor setelah memeriksa draft KPR. |
 
-Edisi replay merekam respons ChatGPT atas berita aktual. Imbauan editor serta pengujian ulangnya dapat diperiksa tanpa kredensial. Jalur otomatis mengambil sumber baru dan memanggil Gemini API. Prompt edisi replay tersedia pada [versi awal repo](https://github.com/ilhmnra/rumah123-weekly-ig/tree/79c4247/prompts).
+Run live memakai Gemini 3.6 Flash setelah gangguan layanan pada percobaan dengan 3.8 Flash. Edisi replay merekam respons ChatGPT atas berita aktual dan bisa diperiksa tanpa kredensial. [Run Gemini](https://github.com/ilhmnra/rumah123-weekly-ig/actions/runs/47573782499) · [Prompt edisi replay](https://github.com/ilhmnra/rumah123-weekly-ig/tree/79c4247/prompts)
 
 ## Cara kerja
 
