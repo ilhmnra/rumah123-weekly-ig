@@ -28,8 +28,18 @@ def array_of(item, minimum=0, maximum=10):
     return {"type": "array", "items": item, "minItems": minimum, "maxItems": maximum}
 
 
+def one_of(*values):
+    return {"type": "string", "enum": list(values)}
+
+
 TEXT = {"type": "string"}
 IDS = array_of(TEXT, maximum=6)
+SLIDE_DESIGN = object_of(
+    motif=one_of("portal", "contours", "grid", "path"),
+    anchor=one_of("left", "center", "right"),
+    scale=one_of("compact", "wide"),
+    emphasis=array_of(TEXT, maximum=1),
+)
 SCHEMAS = {
     "extract": object_of(stories=array_of(object_of(
         event_id=TEXT, title=TEXT, rationale=TEXT,
@@ -42,6 +52,9 @@ SCHEMAS = {
     "review": object_of(verdicts=array_of(object_of(
         event_id=TEXT, verdict={"type": "string", "enum": ["pass", "hold"]},
         issues=array_of(object_of(location=TEXT, claim=TEXT, reason=TEXT), maximum=12),
+    ), maximum=2)),
+    "design": object_of(designs=array_of(object_of(
+        event_id=TEXT, slides=array_of(SLIDE_DESIGN, 4, 4),
     ), maximum=2)),
 }
 

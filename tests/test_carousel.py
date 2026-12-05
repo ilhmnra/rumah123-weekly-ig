@@ -5,7 +5,22 @@ import unittest
 from PIL import Image
 
 from weekly_ig.carousel import SIZE, render_carousels
-from weekly_ig.model import read_json
+from weekly_ig.design import default_slides, plan_carousels
+from weekly_ig.model import ModelError, read_json
+
+
+class DesignModel:
+    name = "test-designer"
+
+    def __init__(self, results):
+        self.results = results
+        self.calls = []
+
+    def complete(self, stage, payload):
+        self.calls.append((stage, payload))
+        if isinstance(self.results, ModelError):
+            raise self.results
+        return {"designs": self.results}
 
 
 class CarouselTest(unittest.TestCase):
@@ -41,3 +56,37 @@ class CarouselTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "slide 4: Slide copy does not fit"):
                 render_carousels(self.edition, output)
             self.assertEqual(list(output.iterdir()), [])
+
+    def test_valid_model_layout_changes_the_render(self):
+        post = self.edition["post"]
+        slides = default_slides(post)
+        slides[0]["anchor"] = "left"
+        model = DesignModel([{"event_id": post["event_id"], "slides": slides}])
+        design = plan_carousels(self.edition, model)
+        self.assertEqual(design["designs"][0]["origin"], "gemini")
+        self.assertEqual(model.calls[0][0], "design")
+        self.assertEqual(model.calls[0][1]["posts"][0]["slides"][0]["title"], post["slides"][0]["title"])
+        with TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            original = render_carousels(self.edition, output / "fallback")
+            varied = render_carousels(self.edition, output / "model", design)
+            self.assertNotEqual(original[0].read_bytes(), varied[0].read_bytes())
+
+    def test_partial_number_falls_back_without_changing_the_approved_wording(self):
+        post = self.edition["post"]
+        slides = default_slides(post)
+        slides[1]["emphasis"] = ["Rp32,05"]
+        design = plan_carousels(self.edition, DesignModel([{"event_id": post["event_id"], "slides": slides}]))
+        result = design["designs"][0]
+        self.assertEqual(result["origin"], "fallback")
+        self.assertEqual(result["slides"][1]["emphasis"], ["Rp32,05 triliun"])
+        self.assertIn("exact, complete figure", result["reason"])
+
+    def test_model_error_falls_back_and_held_posts_do_not_call_the_model(self):
+        model = DesignModel(ModelError("Temporary design timeout"))
+        design = plan_carousels(self.edition, model)
+        self.assertEqual(design["designs"][0]["origin"], "fallback")
+        self.assertEqual(design["designs"][0]["reason"], "Temporary design timeout")
+        self.edition["state"] = "held"
+        self.assertEqual(plan_carousels(self.edition, model)["designs"], [])
+        self.assertEqual(len(model.calls), 1)

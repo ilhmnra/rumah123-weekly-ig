@@ -6,7 +6,8 @@ Workflow editorial mingguan untuk mengubah berita properti terbaru menjadi paket
 | --- | --- |
 | [Edisi Gemini untuk editor](examples/live/edition.md) | Caption, empat PNG carousel, dan bukti sumber dari edisi 6 Desember 2026. [Run render otomatis](https://github.com/ilhmnra/rumah123-weekly-ig/actions/runs/47575422470) menghasilkan delapan PNG untuk dua post. |
 | [Uji cakupan otomatis](examples/live/scope-audit.md) | Dalam run yang sama, Gemini menahan klaim Jakarta dengan angka yang sama karena sumbernya berskala nasional. |
-| [Prompt ekstraksi](prompts/extract.txt) · [Prompt penulisan](prompts/draft.txt) · [Prompt review](prompts/review.txt) | Instruksi yang dipakai untuk membuat dan menilai contoh. |
+| [Prompt ekstraksi](prompts/extract.txt) · [Prompt penulisan](prompts/draft.txt) · [Prompt review](prompts/review.txt) · [Prompt komposisi](prompts/design.txt) | Instruksi yang dipakai untuk membuat, menilai, dan mendesain carousel. |
+| [Identitas visual](assets/carousel/README.md) | Komponen kampanye yang tetap dan keputusan visual yang dipilih Gemini. |
 | [Edisi ChatGPT untuk replay](examples/edition.md) · [Rekaman replay](examples/recording.json) · [Keputusan editorial](examples/editorial-check.md) | Input, respons awal, dan contoh penahanan oleh editor setelah memeriksa draft KPR. |
 
 Run live memakai Gemini 3.6 Flash setelah gangguan layanan pada percobaan dengan 3.8 Flash. Edisi replay merekam respons ChatGPT atas berita aktual dan bisa diperiksa tanpa kredensial. [Run Gemini](https://github.com/ilhmnra/rumah123-weekly-ig/actions/runs/47573782499) · [Prompt edisi replay](https://github.com/ilhmnra/rumah123-weekly-ig/tree/79c4247/prompts)
@@ -16,7 +17,8 @@ Run live memakai Gemini 3.6 Flash setelah gangguan layanan pada percobaan dengan
 1. Ambil judul, URL, tanggal publikasi, dan ringkasan pendek dari RSS detikProperti dan indeks Kementerian PKP. Normalisasikan waktu ke WIB, saring tujuh hari terakhir, lalu urutkan kandidat berdasarkan relevansi, waktu, dan URL. Sematkan ID sumber setelah menormalkan URL dan membuang duplikat.
 2. Minta model memilih hingga dua peristiwa berbeda dan mengikat setiap fakta ke kutipan yang persis dari judul atau ringkasan. Kode mencocokkan kutipan, ID sumber, serta ekspresi angka dan satuan sebelum meneruskan fakta ke penulis.
 3. Minta model menulis caption dan empat slide. Tiap bagian yang memuat klaim menyimpan ID faktanya. Kode memeriksa struktur, referensi, dan angka. Panggilan AI terpisah memeriksa makna klaim, cakupan, periode, dan implikasi. Draft yang gagal diberi status `held` beserta alasan.
-4. Tulis `edition.md` untuk editor, `edition.json` untuk audit, dan `recording.json` untuk replay. Render empat PNG 1080 × 1350 untuk setiap draft berstatus `ready_for_editor`. Renderer memakai judul dan isi slide yang sudah diperiksa. Editor memutuskan apakah paket siap dipublikasikan.
+4. Untuk draft berstatus `ready_for_editor`, minta Gemini memilih motif, posisi, skala, dan angka yang layak ditonjolkan. Simpan pilihannya di `design.json`. Model yang gagal merespons atau memberi pilihan di luar batas dicatat dan digantikan desain cadangan.
+5. Render empat PNG 1080 × 1350 per post. Renderer menerapkan pilihan desain sambil menjaga lockup Rumah123 dan CTA tetap di posisinya. Editor menerima PNG, caption, dan jejak sumber.
 
 Satu sumber yang gagal masih bisa menghasilkan edisi dari sumber lainnya. Edisi tanpa berita yang layak dan edisi ketika kedua sumber gagal punya status berbeda. Kegagalan API sementara dicoba ulang sekali. Respons yang tidak valid atau keputusan review yang tidak lengkap menahan draft.
 
@@ -44,7 +46,8 @@ Untuk menjalankan dari terminal, set `GEMINI_API_KEY` di environment lalu gunaka
 
 ```sh
 python -m weekly_ig generate --out dist/live
-python -m weekly_ig render --edition dist/live/edition.json --out dist/live/carousels
+python -m weekly_ig design --edition dist/live/edition.json --out dist/live/design.json
+python -m weekly_ig render --edition dist/live/edition.json --design dist/live/design.json --out dist/live/carousels
 python -m weekly_ig review-scope --edition examples/edition.json --out dist/live/scope-audit.json
 ```
 

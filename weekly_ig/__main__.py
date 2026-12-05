@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import sys
 
+from .design import approved_posts, plan_carousels
 from .editorial import generate_edition, scope_mutation
 from .model import AwaitingResponse, DEFAULT_MODEL, Exchange, Gemini, ModelError, Replay, read_json, write_json
 from .sources import WIB, snapshot_sources
@@ -79,8 +80,12 @@ def main(argv=None):
     replay = commands.add_parser("replay", help="Run the same gates against recorded model responses")
     replay.add_argument("--bundle", type=Path, required=True)
     replay.add_argument("--out", type=Path, default=Path("dist/replay"))
+    design = commands.add_parser("design", help="Generate a visual layout for each reviewed draft")
+    design.add_argument("--edition", type=Path, required=True)
+    design.add_argument("--out", type=Path, default=Path("dist/design.json"))
     render = commands.add_parser("render", help="Render four PNG slides for each draft ready for an editor")
     render.add_argument("--edition", type=Path, required=True)
+    render.add_argument("--design", type=Path)
     render.add_argument("--out", type=Path, default=Path("dist/carousels"))
     scope = commands.add_parser("review-scope", help="Review an intentional geography mutation")
     scope.add_argument("--edition", type=Path, required=True)
@@ -93,6 +98,19 @@ def main(argv=None):
             write_json(args.out, result)
             print(f"Collected sources in {args.out}")
             return int(all("error" in state for state in result["sources"].values()))
+        if args.command == "design":
+            edition = read_json(args.edition)
+            model, failure = None, None
+            if approved_posts(edition):
+                try:
+                    model = Gemini(os.getenv("GEMINI_API_KEY"), os.getenv("GEMINI_DESIGN_MODEL", "gemini-3.6-flash"))
+                except ModelError as error:
+                    failure = str(error)
+            plan = plan_carousels(edition, model, failure)
+            write_json(args.out, plan)
+            approved = sum(row["origin"] == "gemini" for row in plan["designs"])
+            print(f"{approved} Gemini designs and {len(plan['designs']) - approved} fallback designs: {args.out}")
+            return 0
         if args.command == "render":
             try:
                 from .carousel import render_carousels
@@ -100,7 +118,8 @@ def main(argv=None):
                 if error.name != "PIL":
                     raise
                 raise ModelError("Install requirements-carousel.txt to render PNGs") from error
-            files = render_carousels(read_json(args.edition), args.out)
+            design = read_json(args.design) if args.design else None
+            files = render_carousels(read_json(args.edition), args.out, design)
             print(f"Rendered {len(files)} carousel slides in {args.out}")
             return 0
         if args.command == "review-scope":

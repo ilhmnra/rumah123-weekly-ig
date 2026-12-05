@@ -41,10 +41,14 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ inputs.model || 'gemini-3.8-flash' }}
         run: python -m weekly_ig generate --out dist/weekly
+      - name: Design layouts for reviewed drafts
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -m weekly_ig design --edition dist/weekly/edition.json --out dist/weekly/design.json
       - name: Render reviewed carousel slides
         run: |
           python -m pip install -r requirements-carousel.txt
-          python -m weekly_ig render --edition dist/weekly/edition.json --out dist/weekly/carousels
+          python -m weekly_ig render --edition dist/weekly/edition.json --design dist/weekly/design.json --out dist/weekly/carousels
       - name: Check one deliberate scope change
         if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.check_scope }}
         env:
