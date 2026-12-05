@@ -1,0 +1,213 @@
+{
+  "mode": "manual_exchange",
+  "model": "ChatGPT (manual exchange)",
+  "snapshot": {
+    "as_of": "2026-12-06T04:10:37.315690+07:00",
+    "sources": {
+      "detikProperti": {
+        "url": "https://www.detik.com/properti/rss",
+        "articles": [
+          {
+            "publisher": "detikProperti",
+            "url": "https://www.detik.com/properti/berita/d-8782671/verifikasi-jadi-hal-penting-biar-kpr-kelas-menengah-tepat-sasaran",
+            "title": "Verifikasi Jadi Hal Penting biar KPR Kelas Menengah Tepat Sasaran",
+            "published_at": "2026-12-04T11:45:19+07:00",
+            "excerpt": "Pemerintah merumuskan skema KPR untuk kelas menengah dengan batas gaji Rp 20-25 juta. Verifikasi calon konsumen dan aksesibilitas pembiayaan jadi kunci sukses.",
+            "date_precision": "timestamp"
+          },
+          {
+            "publisher": "detikProperti",
+            "url": "https://www.detik.com/properti/berita/d-8782443/gaji-20-juta-masih-cocok-dapat-kpr-buat-kelas-menengah",
+            "title": "Gaji 20 Juta Masih Cocok Dapat KPR buat Kelas Menengah?",
+            "published_at": "2026-12-04T08:45:00+07:00",
+            "excerpt": "Pemerintah merancang skema KPR untuk kelas menengah dengan batas maksimal gaji Rp 20 juta. Fasilitas bunga 6% untuk rumah tapak dan 7% untuk rusun.",
+            "date_precision": "timestamp"
+          },
+          {
+            "publisher": "detikProperti",
+            "url": "https://www.detik.com/properti/berita/d-8781849/sinar-mas-land-expo-2026-saatnya-wujudkan-rumah-impian-dengan-bri-kpr",
+            "title": "Sinar Mas Land Expo 2026, Saatnya Wujudkan Rumah Impian dengan BRI KPR",
+            "published_at": "2026-12-03T16:49:18+07:00",
+            "excerpt": "Temukan hunian ideal di Sinar Mas Land Expo 2026! Dapatkan diskon hingga 35% dan konsultasi KPR dengan BRI. Kunjungi pameran 1-6 Desember di AEON",
+            "date_precision": "timestamp"
+          },
+          {
+            "publisher": "detikProperti",
+            "url": "https://www.detik.com/properti/berita/d-8778599/jeff-bezos-ungkap-1-cara-ampuh-bikin-harga-rumah-turun",
+            "title": "Jeff Bezos Ungkap 1 Cara Ampuh Bikin Harga Rumah Turun",
+            "published_at": "2026-12-01T17:51:12+07:00",
+            "excerpt": "Jeff Bezos mengusulkan solusi untuk menekan harga rumah di AS: bangun lebih banyak hunian. Krisis perumahan berdampak pada pekerja dan ekonomi.",
+            "date_precision": "timestamp"
+          }
+        ]
+      },
+      "Kementerian PKP": {
+        "url": "https://pkp.go.id/berita",
+        "articles": [
+          {
+            "publisher": "Kementerian PKP",
+            "url": "https://pkp.go.id/berita/detail/pemerintah-siapkan-rusun-bagi-pekerja-seni-di-denpasar-dukung-akses-hunian-layak",
+            "title": "Pemerintah Siapkan Rusun bagi Pekerja Seni di Denpasar, Dukung Akses Hunian Layak",
+            "published_at": "2026-12-04T00:00:00+07:00",
+            "excerpt": "DENPASAR – Pemerintah membangun rumah susun (rusun) bagi masyarakat berpenghasilan rendah (MBR) di Kelurahan Sesetan, Kecamatan Denpasar Selatan, Kota Denpasar, Bali. Rusun yang sa...",
+            "date_precision": "day"
+          },
+          {
+            "publisher": "Kementerian PKP",
+            "url": "https://pkp.go.id/berita/detail/menteri-pkp-naikkan-kuota-kur-perumahan-bank-bpd-bali-jadi-rp-500-m",
+            "title": "Menteri PKP Naikkan Kuota KUR Perumahan Bank BPD Bali Jadi Rp 500 M",
+            "published_at": "2026-12-04T00:00:00+07:00",
+            "excerpt": "*DENPASAR, BALI —* Menteri PKP Maruarar Sirait resmi menaikkan alokasi kuota Kredit Program Perumahan (KPP) atau KUR Perumahan bagi Bank BPD Bali untuk periode",
+            "date_precision": "day"
+          },
+          {
+            "publisher": "Kementerian PKP",
+            "url": "https://pkp.go.id/berita/detail/hingga-2-desember-2026-realisasi-penyaluran-kredit-program-perumahan-secara-nasional-capai-rp-3205-triliun",
+            "title": "Hingga 2 Desember 2026, Realisasi Penyaluran Kredit Program Perumahan Secara Nasional Capai Rp 32,05 Triliun",
+            "published_at": "2026-12-03T00:00:00+07:00",
+            "excerpt": "DENPASAR, BALI — Kementerian Perumahan dan Kawasan Permukiman (PKP) terus memperkuat akses pembiayaan perumahan melalui percepatan penyaluran Kredit Program Perumahan (KPP) atau KU...",
+            "date_precision": "day"
+          },
+          {
+            "publisher": "Kementerian PKP",
+            "url": "https://pkp.go.id/berita/detail/menteri-pkp-pastikan-bantuan-bedah-rumah-di-denpasar-tepat-sasaran",
+            "title": "Menteri PKP Pastikan Bantuan Bedah Rumah di Denpasar Tepat Sasaran",
+            "published_at": "2026-12-03T00:00:00+07:00",
+            "excerpt": "DENPASAR, BALI - Kementerian Perumahan dan Kawasan Permukiman (PKP) terus mempercepat peningkatan kualitas hunian masyarakat melalui program Bedah Rumah, sertipikasi tanah gratis,...",
+            "date_precision": "day"
+          }
+        ]
+      }
+    }
+  },
+  "responses": {
+    "extract": {
+      "stories": [
+        {
+          "event_id": "kpr-kelas-menengah-dalam-perumusan",
+          "title": "KPR Kelas Menengah Disiapkan, Batas Gaji dan Skema Bunga Masih Perlu Dicermati",
+          "rationale": "Rencana skema KPR untuk kelas menengah berpotensi relevan bagi calon pembeli rumah pertama, terutama pekerja bergaji menengah yang perlu memahami batas penghasilan dan ketentuan pembiayaan sebelum membuat rencana membeli rumah.",
+          "facts": [
+            {
+              "source_id": "S2",
+              "evidence": "Pemerintah merumuskan skema KPR untuk kelas menengah dengan batas gaji Rp 20-25 juta.",
+              "statement": "Pemerintah sedang merumuskan skema KPR kelas menengah dengan batas gaji Rp20–25 juta."
+            },
+            {
+              "source_id": "S4",
+              "evidence": "Fasilitas bunga 6% untuk rumah tapak dan 7% untuk rusun.",
+              "statement": "Rancangan skema tersebut menyebut fasilitas bunga 6% untuk rumah tapak dan 7% untuk rusun."
+            },
+            {
+              "source_id": "S2",
+              "evidence": "Verifikasi calon konsumen dan aksesibilitas pembiayaan jadi kunci sukses.",
+              "statement": "Verifikasi calon konsumen dan aksesibilitas pembiayaan disebut sebagai faktor penting dalam penerapan skema."
+            }
+          ]
+        },
+        {
+          "event_id": "realisasi-kredit-program-perumahan-desember-2026",
+          "title": "Penyaluran Kredit Program Perumahan Tembus Rp32,05 Triliun per 2 Desember 2026",
+          "rationale": "Realisasi penyaluran pembiayaan perumahan secara nasional menjadi sinyal konkret perkembangan dukungan pembiayaan sektor hunian, meski angka agregat program tidak otomatis menunjukkan peluang persetujuan atau besaran kredit bagi setiap calon pembeli.",
+          "facts": [
+            {
+              "source_id": "S1",
+              "evidence": "Hingga 2 Desember 2026, Realisasi Penyaluran Kredit Program Perumahan Secara Nasional Capai Rp 32,05 Triliun",
+              "statement": "Realisasi penyaluran Kredit Program Perumahan secara nasional mencapai Rp32,05 triliun hingga 2 Desember 2026."
+            }
+          ]
+        }
+      ]
+    },
+    "draft": {
+      "posts": [
+        {
+          "event_id": "kpr-kelas-menengah-dalam-perumusan",
+          "caption": "Lagi mempertimbangkan rumah pertama, tapi masih bingung apakah gajimu sesuai dengan skema KPR yang tersedia? Ada kabar soal rancangan KPR untuk kelas menengah. Pemerintah sedang merumuskan skema dengan batas gaji Rp20–25 juta. Rancangannya juga menyebut fasilitas bunga 6% untuk rumah tapak dan 7% untuk rusun. Namun, ini masih tahap perumusan, bukan fasilitas yang otomatis bisa kamu akses. Sebelum membuat rencana, cek kembali batas penghasilan, proses verifikasi calon konsumen, dan ketentuan pembiayaannya. Menurut kamu, apa yang paling perlu diperjelas dari skema ini? #Rumah123 #RumahUntukSemua",
+          "caption_fact_ids": [
+            "kpr-kelas-menengah-dalam-perumusan:F1",
+            "kpr-kelas-menengah-dalam-perumusan:F2",
+            "kpr-kelas-menengah-dalam-perumusan:F3"
+          ],
+          "slides": [
+            {
+              "title": "Gaji Menengah, Bisa Punya Rumah Pertama?",
+              "body": "Kamu sedang mencari KPR yang sesuai dengan penghasilanmu? Ada rancangan skema baru yang patut dicermati.",
+              "fact_ids": []
+            },
+            {
+              "title": "Apa yang Sedang Disiapkan?",
+              "body": "Pemerintah merumuskan KPR kelas menengah dengan batas gaji Rp20–25 juta. Rancangan bunganya: 6% untuk rumah tapak dan 7% untuk rusun.",
+              "fact_ids": [
+                "kpr-kelas-menengah-dalam-perumusan:F1",
+                "kpr-kelas-menengah-dalam-perumusan:F2"
+              ]
+            },
+            {
+              "title": "Apakah Langsung Bisa Kamu Akses?",
+              "body": "Belum tentu. Skema ini masih dirumuskan. Verifikasi calon konsumen dan aksesibilitas pembiayaan juga menjadi faktor penting dalam penerapannya.",
+              "fact_ids": [
+                "kpr-kelas-menengah-dalam-perumusan:F3"
+              ]
+            },
+            {
+              "title": "Cek Sebelum Menyusun Rencana",
+              "body": "Cari tahu apakah penghasilanmu masuk kriteria, bagaimana proses verifikasinya, dan apa saja ketentuan pembiayaannya. Menurutmu, informasi apa yang paling penting untuk diperjelas?",
+              "fact_ids": [
+                "kpr-kelas-menengah-dalam-perumusan:F1",
+                "kpr-kelas-menengah-dalam-perumusan:F3"
+              ]
+            }
+          ]
+        },
+        {
+          "event_id": "realisasi-kredit-program-perumahan-desember-2026",
+          "caption": "Pernah bertanya-tanya, apakah dukungan pembiayaan perumahan benar-benar berjalan? Ada perkembangan terbaru: realisasi penyaluran Kredit Program Perumahan secara nasional mencapai Rp32,05 triliun hingga 2 Desember 2026. Angka ini menggambarkan penyaluran program secara nasional, bukan jaminan bahwa setiap calon pembeli akan mendapat persetujuan kredit atau jumlah pembiayaan tertentu. Kalau kamu sedang menyiapkan rumah pertama, satu hal yang bisa dicek adalah apakah program tersebut memiliki kriteria penerima dan ketentuan pengajuan yang sesuai dengan kondisimu. Menurut kamu, informasi apa yang paling ingin diketahui sebelum mengajukan kredit rumah? #Rumah123 #RumahUntukSemua",
+          "caption_fact_ids": [
+            "realisasi-kredit-program-perumahan-desember-2026:F1"
+          ],
+          "slides": [
+            {
+              "title": "Sedang Cari Rumah Pertama?",
+              "body": "Kamu mungkin bertanya, sejauh mana dukungan pembiayaan perumahan sudah tersalurkan?",
+              "fact_ids": []
+            },
+            {
+              "title": "Ada Perkembangan Penyaluran",
+              "body": "Realisasi penyaluran Kredit Program Perumahan secara nasional mencapai Rp32,05 triliun hingga 2 Desember 2026.",
+              "fact_ids": [
+                "realisasi-kredit-program-perumahan-desember-2026:F1"
+              ]
+            },
+            {
+              "title": "Apa Artinya untuk Kamu?",
+              "body": "Angka tersebut menunjukkan realisasi program secara nasional. Namun, bukan berarti setiap calon pembeli otomatis mendapat persetujuan atau jumlah kredit tertentu.",
+              "fact_ids": [
+                "realisasi-kredit-program-perumahan-desember-2026:F1"
+              ]
+            },
+            {
+              "title": "Apa yang Perlu Dicek?",
+              "body": "Cari tahu kriteria penerima, persyaratan pengajuan, dan ketentuan program sebelum mempertimbangkannya. Menurut kamu, informasi apa yang paling penting sebelum mengajukan kredit rumah?",
+              "fact_ids": []
+            }
+          ]
+        }
+      ]
+    },
+    "review": {
+      "verdicts": [
+        {
+          "event_id": "kpr-kelas-menengah-dalam-perumusan",
+          "verdict": "pass",
+          "issues": []
+        },
+        {
+          "event_id": "realisasi-kredit-program-perumahan-desember-2026",
+          "verdict": "pass",
+          "issues": []
+        }
+      ]
+    }
+  }
+}

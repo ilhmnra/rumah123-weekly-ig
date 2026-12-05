@@ -1,0 +1,52 @@
+# Rumah123 Weekly IG Post Generator
+
+Workflow editorial mingguan untuk mengubah berita properti terbaru menjadi draft Instagram berbahasa Indonesia bagi pencari rumah pertama. Setiap edisi dapat menghasilkan hingga dua caption dan naskah carousel empat slide, lengkap dengan bukti sumber dan keputusan review.
+
+| Mulai dari sini | Isi |
+| --- | --- |
+| [Contoh edisi](examples/edition.md) | Dua paket draft dari berita yang diambil pada 6 Desember 2026. Post penyaluran KPP adalah contoh utama. |
+| [Keputusan editorial](examples/editorial-check.md) | Satu klaim nasional lolos. Ketika lokasi diubah menjadi Jakarta dengan angka yang sama, AI menahan draft. Ada juga temuan pemeriksaan manusia pada draft KPR. |
+| [Prompt ekstraksi](prompts/extract.txt) · [Prompt penulisan](prompts/draft.txt) · [Prompt review](prompts/review.txt) | Instruksi yang dipakai untuk membuat dan menilai contoh. |
+| [Rekaman replay](examples/recording.json) · [Laporan edisi](examples/edition.json) · [Laporan uji cakupan](examples/scope-audit.json) | Input yang dikirim ke model, respons terstruktur, rujukan fakta, dan hasil pemeriksaan. |
+
+Contoh publik menggunakan berita aktual dan respons ChatGPT yang direkam pada setiap tahap. Mode replay menjalankan kembali validasi dan keputusan dari rekaman itu. Jalur otomatis mengambil sumber baru dan memanggil Gemini API setelah `GEMINI_API_KEY` tersedia.
+
+## Cara kerja
+
+1. Ambil judul, URL, tanggal publikasi, dan ringkasan pendek dari RSS detikProperti dan indeks Kementerian PKP. Normalisasikan waktu ke WIB, saring tujuh hari terakhir, lalu urutkan kandidat berdasarkan relevansi, waktu, dan URL. Sematkan ID sumber setelah menormalkan URL dan membuang duplikat.
+2. Minta model memilih hingga dua peristiwa berbeda dan mengikat setiap fakta ke kutipan yang persis dari judul atau ringkasan. Kode mencocokkan kutipan, ID sumber, serta ekspresi angka dan satuan sebelum meneruskan fakta ke penulis.
+3. Minta model menulis caption dan empat slide. Tiap bagian yang memuat klaim menyimpan ID faktanya. Kode memeriksa struktur, referensi, dan angka. Panggilan AI terpisah memeriksa makna klaim, cakupan, periode, dan implikasi. Draft yang gagal diberi status `held` beserta alasan.
+4. Tulis `edition.md` untuk editor, `edition.json` untuk audit, dan `recording.json` untuk replay. Editor memutuskan apakah draft siap dipublikasikan.
+
+Satu sumber yang gagal masih bisa menghasilkan edisi dari sumber lainnya. Edisi tanpa berita yang layak dan edisi ketika kedua sumber gagal punya status berbeda. Kegagalan API sementara dicoba ulang sekali. Respons yang tidak valid atau keputusan review yang tidak lengkap menahan draft.
+
+## Jalankan replay
+
+Gunakan Python 3.12 atau lebih baru. Replay dan pengujian memakai pustaka standar Python dan bisa berjalan tanpa jaringan atau secret.
+
+```sh
+python -m unittest discover -s tests -v
+python -m weekly_ig replay --bundle examples/recording.json --out dist/replay
+python tests/check_example.py
+```
+
+Buka `dist/replay/edition.md` untuk membaca draft dan sumbernya. CI menjalankan replay dua kali dan membandingkan keluaran. Bundel publik menyimpan kandidat yang masuk ke prompt dan ketiga respons aktual agar dapat diperiksa ulang.
+
+## Jalankan dengan sumber dan model terbaru
+
+1. Tambahkan `GEMINI_API_KEY` sebagai [repository secret](https://github.com/ilhmnra/rumah123-weekly-ig/settings/secrets/actions).
+2. Dari tab **Actions**, pilih **Weekly property editorial edition** lalu **Run workflow**. Centang **Run the additional national-to-Jakarta negative review** untuk meminta model mengulang uji cakupan pada contoh yang dikomit.
+3. Buka artefak **weekly-property-edition** pada run tersebut. Jadwalnya setiap Senin pukul 07.17 WIB. Contoh pada repo juga dapat dibaca langsung saat signed out.
+
+Untuk menjalankan dari terminal, set `GEMINI_API_KEY` di environment lalu gunakan perintah berikut. `GEMINI_MODEL` dapat dipakai untuk mengganti default `gemini-3.8-flash` sesuai akses proyek Google AI Studio.
+
+```sh
+python -m weekly_ig generate --out dist/live
+python -m weekly_ig review-scope --edition examples/edition.json --out dist/live/scope-audit.json
+```
+
+## Temuan saat membangun
+
+Indeks PKP memuat tanggal publikasi serta tanggal pelaporan di judul. Parser awal bisa mengambil 2 Desember dari judul rilis penyaluran KPP yang terbit 3 Desember. Parser sekarang membaca metadata kartu dan kasus ini punya uji regresi.
+
+Pada contoh KPR, ringkasan RSS menyederhanakan dua kategori penghasilan menjadi Rp20–25 juta. Review otomatis lolos terhadap ringkasan tersebut. Pemeriksaan halaman lengkap menemukan bahwa nominalnya berlaku untuk kategori pemohon berbeda. Catatan editorial menahan draft itu untuk diperjelas. Perbaikan berikutnya adalah mengambil paragraf relevan dari halaman artikel sebelum mengekstrak fakta yang menyangkut syarat pengajuan. [Catatan editorial](examples/editorial-check.md)

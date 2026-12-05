@@ -1,0 +1,26 @@
+name: Tests and replay
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run unit and integration checks
+        run: python -m unittest discover -s tests -v
+      - name: Replay without credentials and compare published results
+        run: |
+          python -m weekly_ig replay --bundle examples/recording.json --out dist/replay
+          python -m weekly_ig replay --bundle examples/recording.json --out dist/replay-again
+          diff -r dist/replay dist/replay-again
+          python tests/check_example.py

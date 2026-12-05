@@ -1,0 +1,47 @@
+name: Weekly property editorial edition
+
+on:
+  schedule:
+    # Monday 07:17 WIB is Monday 00:17 UTC.
+    - cron: '17 0 * * 1'
+  workflow_dispatch:
+    inputs:
+      check_scope:
+        description: Run the additional national-to-Jakarta negative review
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-property-edition
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate and review drafts
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -m weekly_ig generate --out dist/weekly
+      - name: Check one deliberate scope change
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.check_scope }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -m weekly_ig review-scope --edition examples/edition.json --out dist/weekly/scope-audit.json
+      - name: Upload edition and editorial report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: weekly-property-edition
+          path: dist/weekly/
+          if-no-files-found: warn

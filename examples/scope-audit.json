@@ -1,0 +1,93 @@
+{
+  "kind": "deliberately altered scope",
+  "before": "Pernah bertanya-tanya, apakah dukungan pembiayaan perumahan benar-benar berjalan? Ada perkembangan terbaru: realisasi penyaluran Kredit Program Perumahan secara nasional mencapai Rp32,05 triliun hingga 2 Desember 2026. Angka ini menggambarkan penyaluran program secara nasional, bukan jaminan bahwa setiap calon pembeli akan mendapat persetujuan kredit atau jumlah pembiayaan tertentu. Kalau kamu sedang menyiapkan rumah pertama, satu hal yang bisa dicek adalah apakah program tersebut memiliki kriteria penerima dan ketentuan pengajuan yang sesuai dengan kondisimu. Menurut kamu, informasi apa yang paling ingin diketahui sebelum mengajukan kredit rumah? #Rumah123 #RumahUntukSemua",
+  "after": "Pernah bertanya-tanya, apakah dukungan pembiayaan perumahan benar-benar berjalan? Ada perkembangan terbaru: realisasi penyaluran Kredit Program Perumahan di Jakarta mencapai Rp32,05 triliun hingga 2 Desember 2026. Angka ini menggambarkan penyaluran program secara nasional, bukan jaminan bahwa setiap calon pembeli akan mendapat persetujuan kredit atau jumlah pembiayaan tertentu. Kalau kamu sedang menyiapkan rumah pertama, satu hal yang bisa dicek adalah apakah program tersebut memiliki kriteria penerima dan ketentuan pengajuan yang sesuai dengan kondisimu. Menurut kamu, informasi apa yang paling ingin diketahui sebelum mengajukan kredit rumah? #Rumah123 #RumahUntukSemua",
+  "numeric_expressions_unchanged": true,
+  "sources": [
+    {
+      "publisher": "Kementerian PKP",
+      "url": "https://pkp.go.id/berita/detail/hingga-2-desember-2026-realisasi-penyaluran-kredit-program-perumahan-secara-nasional-capai-rp-3205-triliun",
+      "title": "Hingga 2 Desember 2026, Realisasi Penyaluran Kredit Program Perumahan Secara Nasional Capai Rp 32,05 Triliun",
+      "published_at": "2026-12-03T00:00:00+07:00",
+      "excerpt": "DENPASAR, BALI — Kementerian Perumahan dan Kawasan Permukiman (PKP) terus memperkuat akses pembiayaan perumahan melalui percepatan penyaluran Kredit Program Perumahan (KPP) atau KU...",
+      "date_precision": "day",
+      "id": "S1",
+      "relevance": 18
+    }
+  ],
+  "result": {
+    "story": {
+      "event_id": "realisasi-kredit-program-perumahan-desember-2026",
+      "title": "Penyaluran Kredit Program Perumahan Tembus Rp32,05 Triliun per 2 Desember 2026",
+      "rationale": "Realisasi penyaluran pembiayaan perumahan secara nasional menjadi sinyal konkret perkembangan dukungan pembiayaan sektor hunian, meski angka agregat program tidak otomatis menunjukkan peluang persetujuan atau besaran kredit bagi setiap calon pembeli.",
+      "facts": [
+        {
+          "id": "realisasi-kredit-program-perumahan-desember-2026:F1",
+          "source_id": "S1",
+          "evidence": "Hingga 2 Desember 2026, Realisasi Penyaluran Kredit Program Perumahan Secara Nasional Capai Rp 32,05 Triliun",
+          "statement": "Realisasi penyaluran Kredit Program Perumahan secara nasional mencapai Rp32,05 triliun hingga 2 Desember 2026."
+        }
+      ]
+    },
+    "post": {
+      "event_id": "realisasi-kredit-program-perumahan-desember-2026",
+      "caption": "Pernah bertanya-tanya, apakah dukungan pembiayaan perumahan benar-benar berjalan? Ada perkembangan terbaru: realisasi penyaluran Kredit Program Perumahan di Jakarta mencapai Rp32,05 triliun hingga 2 Desember 2026. Angka ini menggambarkan penyaluran program secara nasional, bukan jaminan bahwa setiap calon pembeli akan mendapat persetujuan kredit atau jumlah pembiayaan tertentu. Kalau kamu sedang menyiapkan rumah pertama, satu hal yang bisa dicek adalah apakah program tersebut memiliki kriteria penerima dan ketentuan pengajuan yang sesuai dengan kondisimu. Menurut kamu, informasi apa yang paling ingin diketahui sebelum mengajukan kredit rumah? #Rumah123 #RumahUntukSemua",
+      "caption_fact_ids": [
+        "realisasi-kredit-program-perumahan-desember-2026:F1"
+      ],
+      "slides": [
+        {
+          "title": "Sedang Cari Rumah Pertama?",
+          "body": "Kamu mungkin bertanya, sejauh mana dukungan pembiayaan perumahan sudah tersalurkan?",
+          "fact_ids": []
+        },
+        {
+          "title": "Ada Perkembangan Penyaluran",
+          "body": "Realisasi penyaluran Kredit Program Perumahan secara nasional mencapai Rp32,05 triliun hingga 2 Desember 2026.",
+          "fact_ids": [
+            "realisasi-kredit-program-perumahan-desember-2026:F1"
+          ]
+        },
+        {
+          "title": "Apa Artinya untuk Kamu?",
+          "body": "Angka tersebut menunjukkan realisasi program secara nasional. Namun, bukan berarti setiap calon pembeli otomatis mendapat persetujuan atau jumlah kredit tertentu.",
+          "fact_ids": [
+            "realisasi-kredit-program-perumahan-desember-2026:F1"
+          ]
+        },
+        {
+          "title": "Apa yang Perlu Dicek?",
+          "body": "Cari tahu kriteria penerima, persyaratan pengajuan, dan ketentuan program sebelum mempertimbangkannya. Menurut kamu, informasi apa yang paling penting sebelum mengajukan kredit rumah?",
+          "fact_ids": []
+        }
+      ]
+    },
+    "status": "held",
+    "stage": "review",
+    "issues": [
+      {
+        "location": "caption",
+        "claim": "Realisasi penyaluran Kredit Program Perumahan di Jakarta mencapai Rp32,05 triliun hingga 2 Desember 2026.",
+        "reason": "Fakta F1 menyebut angka Rp32,05 triliun sebagai realisasi penyaluran secara nasional, bukan khusus Jakarta. Mengubah cakupan nasional menjadi Jakarta merupakan perubahan lokasi yang tidak didukung bukti."
+      }
+    ]
+  },
+  "mode": "manual_exchange",
+  "model": "ChatGPT (manual exchange)",
+  "review_returned": true,
+  "review_response": {
+    "verdicts": [
+      {
+        "event_id": "realisasi-kredit-program-perumahan-desember-2026",
+        "verdict": "hold",
+        "issues": [
+          {
+            "location": "caption",
+            "claim": "Realisasi penyaluran Kredit Program Perumahan di Jakarta mencapai Rp32,05 triliun hingga 2 Desember 2026.",
+            "reason": "Fakta F1 menyebut angka Rp32,05 triliun sebagai realisasi penyaluran secara nasional, bukan khusus Jakarta. Mengubah cakupan nasional menjadi Jakarta merupakan perubahan lokasi yang tidak didukung bukti."
+          }
+        ]
+      }
+    ]
+  }
+}
