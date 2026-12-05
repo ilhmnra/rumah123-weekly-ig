@@ -5,7 +5,9 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 import re
+from time import sleep
 import unicodedata
+from urllib.error import HTTPError, URLError
 from urllib.parse import urljoin, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
@@ -123,13 +125,23 @@ def parse_pkp(html):
     return articles
 
 
-def fetch_text(url):
+def fetch_text(url, opener=urlopen, pause=sleep):
     request = Request(url, headers={"User-Agent": "WeeklyPropertyEditorialDemo/1.0"})
-    with urlopen(request, timeout=12) as response:
-        data = response.read(MAX_FEED_BYTES + 1)
-        if len(data) > MAX_FEED_BYTES:
-            raise ValueError("Feed exceeds configured size limit")
-    return data.decode("utf-8-sig")
+    for attempt, timeout in enumerate((12, 24)):
+        try:
+            with opener(request, timeout=timeout) as response:
+                data = response.read(MAX_FEED_BYTES + 1)
+            if len(data) > MAX_FEED_BYTES:
+                raise ValueError("Feed exceeds configured size limit")
+            return data.decode("utf-8-sig")
+        except HTTPError as error:
+            error.close()
+            if attempt or error.code not in {429, 500, 502, 503, 504}:
+                raise
+        except (TimeoutError, URLError):
+            if attempt:
+                raise
+        pause(2)
 
 
 def snapshot_sources(as_of, fetch=fetch_text):

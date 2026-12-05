@@ -3,11 +3,11 @@ from datetime import datetime, timedelta, timezone
 import io
 import json
 import unittest
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 
 from weekly_ig.editorial import generate_edition, quantities, scope_mutation, verify_facts
 from weekly_ig.model import Gemini, ModelError, Replay, SCHEMAS, check_schema
-from weekly_ig.sources import (DETIK_URL, PKP_URL, WIB, Article, parse_detik, parse_pkp,
+from weekly_ig.sources import (DETIK_URL, PKP_URL, WIB, Article, fetch_text, parse_detik, parse_pkp,
                                shortlist, snapshot_sources)
 
 AS_OF = datetime(2026, 12, 6, 12, tzinfo=WIB)
@@ -58,6 +58,29 @@ def responses():
 
 
 class SourcesTest(unittest.TestCase):
+    def test_feed_handshake_timeout_retries_with_a_longer_timeout(self):
+        calls = []
+
+        def opener(request, timeout):
+            calls.append(timeout)
+            if len(calls) == 1:
+                raise URLError(TimeoutError("TLS handshake expired"))
+            return io.BytesIO(DETIK_RSS.encode())
+
+        self.assertEqual(fetch_text(DETIK_URL, opener=opener, pause=lambda seconds: None), DETIK_RSS)
+        self.assertEqual(calls, [12, 24])
+
+    def test_feed_read_timeout_propagates_after_one_retry(self):
+        calls = []
+
+        def opener(request, timeout):
+            calls.append(timeout)
+            raise TimeoutError("read expired")
+
+        with self.assertRaisesRegex(TimeoutError, "read expired"):
+            fetch_text(PKP_URL, opener=opener, pause=lambda seconds: None)
+        self.assertEqual(calls, [12, 24])
+
     def test_detik_parses_canonical_url_date_and_plain_text(self):
         result = parse_detik(DETIK_RSS)[0]
         self.assertEqual(result.url, "https://www.detik.com/properti/berita/d-123/kpr")
