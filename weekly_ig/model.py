@@ -104,7 +104,7 @@ class Gemini:
             "generationConfig": {"responseMimeType": "application/json",
                                  "responseJsonSchema": SCHEMAS[stage]},
         }
-        if self.name == DEFAULT_MODEL:
+        if self.name in {DEFAULT_MODEL, "gemini-3.6-flash"}:
             body["generationConfig"]["thinkingConfig"] = {"thinkingLevel": "low"}
         request = Request(f"https://generativelanguage.googleapis.com/v1beta/models/{self.name}:generateContent",
                           data=json.dumps(body).encode("utf-8"),

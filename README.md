@@ -35,7 +35,7 @@ Buka `dist/replay/edition.md` untuk membaca draft dan sumbernya. CI menjalankan 
 ## Jalankan dengan sumber dan model terbaru
 
 1. Tambahkan `GEMINI_API_KEY` sebagai [repository secret](https://github.com/ilhmnra/rumah123-weekly-ig/settings/secrets/actions).
-2. Dari tab **Actions**, pilih **Weekly property editorial edition** lalu **Run workflow**. Centang **Run the additional national-to-Jakarta negative review** untuk meminta model mengulang uji cakupan pada contoh yang dikomit.
+2. Dari tab **Actions**, pilih **Weekly property editorial edition** lalu **Run workflow**. Gunakan pilihan Gemini 3.6 Flash jika 3.8 Flash sedang gagal melayani permintaan. Centang **Run the additional national-to-Jakarta negative review** untuk meminta model mengulang uji cakupan pada contoh yang dikomit.
 3. Buka artefak **weekly-property-edition** pada run tersebut. Jadwalnya setiap Senin pukul 07.17 WIB. Contoh pada repo juga dapat dibaca langsung saat signed out.
 
 Untuk menjalankan dari terminal, set `GEMINI_API_KEY` di environment lalu gunakan perintah berikut. `GEMINI_MODEL` dapat dipakai untuk mengganti default `gemini-3.8-flash` sesuai akses proyek Google AI Studio.

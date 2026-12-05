@@ -6,6 +6,13 @@ on:
     - cron: '17 0 * * 1'
   workflow_dispatch:
     inputs:
+      model:
+        description: Gemini model for the manual run
+        type: choice
+        options:
+          - gemini-3.8-flash
+          - gemini-3.6-flash
+        default: gemini-3.8-flash
       check_scope:
         description: Run the additional national-to-Jakarta negative review
         type: boolean
@@ -32,11 +39,13 @@ jobs:
       - name: Generate and review drafts
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ inputs.model || 'gemini-3.8-flash' }}
         run: python -m weekly_ig generate --out dist/weekly
       - name: Check one deliberate scope change
         if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.check_scope }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ inputs.model || 'gemini-3.8-flash' }}
         run: python -m weekly_ig review-scope --edition examples/edition.json --out dist/weekly/scope-audit.json
       - name: Upload edition and editorial report
         if: always()
