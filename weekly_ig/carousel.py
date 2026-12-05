@@ -190,7 +190,9 @@ def draw_slide(slide, position, date, layout):
 
 def render_carousels(edition, output, design=None):
     date = edition["as_of"][:10]
-    designs = design["designs"] if design and design.get("as_of") == edition["as_of"] else []
+    designs = design.get("designs") if isinstance(design, dict) and design.get("as_of") == edition["as_of"] else None
+    if not isinstance(designs, list):
+        designs = []
     rendered = {}
     for post in approved_posts(edition):
         slug = post["event_id"]

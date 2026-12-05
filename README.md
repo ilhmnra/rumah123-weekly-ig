@@ -4,7 +4,8 @@ Workflow editorial mingguan untuk mengubah berita properti terbaru menjadi paket
 
 | Mulai dari sini | Isi |
 | --- | --- |
-| [Edisi Gemini untuk editor](examples/live/edition.md) | Caption, empat PNG carousel, dan bukti sumber dari edisi 6 Desember 2026. [Run render otomatis](https://github.com/ilhmnra/rumah123-weekly-ig/actions/runs/47575422470) menghasilkan delapan PNG untuk dua post. |
+| [Edisi Gemini untuk editor](examples/live/edition.md) | Caption, empat PNG carousel, dan bukti sumber dari edisi 6 Desember 2026. [Run render otomatis](https://github.com/ilhmnra/rumah123-weekly-ig/actions/runs/47579301862) menghasilkan delapan PNG untuk dua post. |
+| [Spesifikasi desain Gemini](examples/live/design.json) | Motif, komposisi, dan penekanan angka yang dirender untuk edisi yang ditampilkan. |
 | [Uji cakupan otomatis](examples/live/scope-audit.md) | Dalam run yang sama, Gemini menahan klaim Jakarta dengan angka yang sama karena sumbernya berskala nasional. |
 | [Prompt ekstraksi](prompts/extract.txt) · [Prompt penulisan](prompts/draft.txt) · [Prompt review](prompts/review.txt) · [Prompt komposisi](prompts/design.txt) | Instruksi yang dipakai untuk membuat, menilai, dan mendesain carousel. |
 | [Identitas visual](assets/carousel/README.md) | Komponen kampanye yang tetap dan keputusan visual yang dipilih Gemini. |
@@ -31,7 +32,7 @@ python -m pip install -r requirements-carousel.txt
 python -m unittest discover -s tests -v
 python -m weekly_ig replay --bundle examples/recording.json --out dist/replay
 python tests/check_example.py
-python -m weekly_ig render --edition examples/live/edition.json --out dist/carousels
+python -m weekly_ig render --edition examples/live/edition.json --design examples/live/design.json --out dist/carousels
 ```
 
 Buka `dist/replay/edition.md` untuk membaca draft dan sumbernya. CI menjalankan replay dua kali dan membandingkan keluaran. Bundel publik menyimpan kandidat yang masuk ke prompt dan ketiga respons aktual agar dapat diperiksa ulang.
