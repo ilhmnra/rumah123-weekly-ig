@@ -4,7 +4,7 @@ Workflow editorial mingguan untuk mengubah berita properti terbaru menjadi paket
 
 | Mulai dari sini | Isi |
 | --- | --- |
-| [Edisi Gemini untuk editor](examples/live/edition.md) | Caption, empat PNG carousel, dan bukti sumber dari edisi 6 Desember 2026. |
+| [Edisi Gemini untuk editor](examples/live/edition.md) | Caption, empat PNG carousel, dan bukti sumber dari edisi 6 Desember 2026. [Run render otomatis](https://github.com/ilhmnra/rumah123-weekly-ig/actions/runs/47575422470) menghasilkan delapan PNG untuk dua post. |
 | [Uji cakupan otomatis](examples/live/scope-audit.md) | Dalam run yang sama, Gemini menahan klaim Jakarta dengan angka yang sama karena sumbernya berskala nasional. |
 | [Prompt ekstraksi](prompts/extract.txt) · [Prompt penulisan](prompts/draft.txt) · [Prompt review](prompts/review.txt) | Instruksi yang dipakai untuk membuat dan menilai contoh. |
 | [Edisi ChatGPT untuk replay](examples/edition.md) · [Rekaman replay](examples/recording.json) · [Keputusan editorial](examples/editorial-check.md) | Input, respons awal, dan contoh penahanan oleh editor setelah memeriksa draft KPR. |
