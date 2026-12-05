@@ -79,6 +79,9 @@ def main(argv=None):
     replay = commands.add_parser("replay", help="Run the same gates against recorded model responses")
     replay.add_argument("--bundle", type=Path, required=True)
     replay.add_argument("--out", type=Path, default=Path("dist/replay"))
+    render = commands.add_parser("render", help="Render four PNG slides for each draft ready for an editor")
+    render.add_argument("--edition", type=Path, required=True)
+    render.add_argument("--out", type=Path, default=Path("dist/carousels"))
     scope = commands.add_parser("review-scope", help="Review an intentional geography mutation")
     scope.add_argument("--edition", type=Path, required=True)
     scope.add_argument("--exchange", type=Path)
@@ -90,6 +93,16 @@ def main(argv=None):
             write_json(args.out, result)
             print(f"Collected sources in {args.out}")
             return int(all("error" in state for state in result["sources"].values()))
+        if args.command == "render":
+            try:
+                from .carousel import render_carousels
+            except ModuleNotFoundError as error:
+                if error.name != "PIL":
+                    raise
+                raise ModelError("Install requirements-carousel.txt to render PNGs") from error
+            files = render_carousels(read_json(args.edition), args.out)
+            print(f"Rendered {len(files)} carousel slides in {args.out}")
+            return 0
         if args.command == "review-scope":
             model = provider(args)
             result = scope_mutation(read_json(args.edition), model)

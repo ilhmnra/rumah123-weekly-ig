@@ -4,6 +4,15 @@ Berita dikumpulkan pada 6 Desember 2026, pukul 04.54 WIB. GitHub Actions menjala
 
 Status **ready_for_editor**. [Run GitHub Actions](https://github.com/ilhmnra/rumah123-weekly-ig/actions/runs/47573782499) · [Laporan JSON](edition.json) · [Uji cakupan pada run yang sama](scope-audit.md)
 
+## Carousel 1080 × 1350
+
+<img src="carousel/slide-01.png" width="214" alt="Slide 1. Bingung cari pembiayaan rumah?">
+<img src="carousel/slide-02.png" width="214" alt="Slide 2. Realisasi Kredit Program Perumahan nasional mencapai Rp32,05 triliun hingga 2 Desember 2026.">
+<img src="carousel/slide-03.png" width="214" alt="Slide 3. Angka nasional tidak menjamin persetujuan setiap pemohon.">
+<img src="carousel/slide-04.png" width="214" alt="Slide 4. Periksa syarat dan opsi pembiayaan untuk situasi finansialmu.">
+
+[PNG slide 1](carousel/slide-01.png) · [PNG slide 2](carousel/slide-02.png) · [PNG slide 3](carousel/slide-03.png) · [PNG slide 4](carousel/slide-04.png)
+
 ## Realisasi Penyaluran Kredit Program Perumahan Nasional Tembus Rp32,05 Triliun
 
 ### Caption
