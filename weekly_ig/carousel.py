@@ -2,22 +2,17 @@
 
 from functools import lru_cache
 from io import BytesIO
-from pathlib import Path
 import re
 
-from PIL import Image, ImageDraw, ImageFont, ImageOps
-
-from .editorial import NUMBER
+from PIL import Image, ImageDraw, ImageFont
 
 SIZE = (1080, 1350)
 MARGIN = 88
 TEXT_WIDTH = SIZE[0] - 2 * MARGIN
-ASSETS = Path(__file__).resolve().parents[1] / "assets" / "carousel"
-INK = "#0B2035"
-PAPER = "#FAF4E9"
-AMBER = "#FFC258"
-MUTED = "#465568"
-FINANCE = re.compile(r"(?:^|-)(?:kpr|kpp|kur|flpp|kredit|pembiayaan|anggaran)(?:-|$)")
+INK = "#211638"
+PAPER = "#F7F4EC"
+LIME = "#DBF477"
+MUTED = "#655976"
 
 
 @lru_cache(maxsize=48)
@@ -53,63 +48,35 @@ def fit_text(draw, text, top, max_height, sizes, color, stroke=0):
     raise ValueError("Slide copy does not fit at a readable size")
 
 
-def cover_photo(slug):
-    scene = "home-budget.jpg" if FINANCE.search(slug) else "home-arrival.jpg"
-    with Image.open(ASSETS / scene) as original:
-        photo = ImageOps.fit(original.convert("RGB"), SIZE, centering=(0.5, 0.43))
-    scrim = Image.new("L", (1, SIZE[1]))
-    scrim.putdata([
-        max(0, min(231, (770 - y) * 231 // 350), min(230, (y - 1090) * 230 // 260))
-        for y in range(SIZE[1])
-    ])
-    return Image.composite(Image.new("RGB", SIZE, "#061526"), photo, scrim.resize(SIZE))
-
-
-def draw_slide(slide, position, date, slug):
+def draw_slide(slide, position, date):
     cover = position == 1
-    dark = cover or position == 3
-    background, text = (INK, PAPER) if dark else (PAPER, INK)
-    secondary = "#E4EAF1" if dark else MUTED
-    rule = "#8297A9" if dark else "#B4BCC0"
-    image = cover_photo(slug) if cover else Image.new("RGB", SIZE, background)
+    background, text = (INK, PAPER) if cover else (PAPER, INK)
+    secondary = "#DED6F1" if cover else MUTED
+    rule = "#76648F" if cover else "#C5BBD2"
+    image = Image.new("RGB", SIZE, background)
     draw = ImageDraw.Draw(image)
-    draw.text((MARGIN, 92), "Rumah123", font=typeface(51), fill=text, anchor="lt", stroke_width=1)
+    draw.text((MARGIN, 96), "Rumah123", font=typeface(47), fill=text, anchor="lt", stroke_width=1)
     draw.text((SIZE[0] - MARGIN, 102), "KABAR PROPERTI",
               font=typeface(26), fill=secondary, anchor="rt")
     draw.line((MARGIN, 177, SIZE[0] - MARGIN, 177), fill=rule, width=2)
 
     if cover:
-        script = ImageFont.truetype(ASSETS / "Caveat.ttf", size=78)
-        draw.text((MARGIN, 210), "Rumah pertama", font=script, fill=AMBER, anchor="lt")
-        title_end = fit_text(draw, slide["title"], 320, 235, (96, 56), text, stroke=2)
-        body_top = title_end + 34
-        fit_text(draw, slide["body"], body_top, 735 - body_top, (48, 34), secondary)
+        # A simple house diagram leaves the news copy as the main visual.
+        draw.line([(653, 363), (807, 230), (961, 363)], fill=LIME, width=11, joint="curve")
+        draw.line([(695, 344), (695, 433), (919, 433), (919, 344)], fill=LIME, width=8, joint="curve")
+        draw.rectangle((789, 369, 830, 433), outline=LIME, width=6)
+        draw.rectangle((MARGIN, 464, MARGIN + 70, 476), fill=LIME)
     else:
-        draw.rectangle((MARGIN, 310, MARGIN + 86, 320), fill=AMBER)
-        title_end = fit_text(draw, slide["title"], 370, 300, (108, 58), text, stroke=2)
-        body_top = title_end + 52
-        body = slide["body"]
-        amounts = [match for match in NUMBER.finditer(body) if match[1]]
-        if position == 2 and len(amounts) == 1:
-            amount = amounts[0]
-            lead = body[:amount.start()].strip()
-            if lead:
-                body_top = fit_text(draw, lead, body_top, 220, (54, 39), secondary) + 32
-            tail = body[amount.end():]
-            punctuation = re.match(r"[.,!?;:]+", tail)
-            end = punctuation.end() if punctuation else 0
-            amount_text = amount.group().strip() + tail[:end]
-            body_top = fit_text(draw, amount_text, body_top, 150, (108, 56), INK, stroke=2) + 29
-            body = tail[end:].strip()
-        if body:
-            fit_text(draw, body, body_top, 1130 - body_top, (57, 39), secondary)
+        draw.rectangle((MARGIN, 304, MARGIN + 70, 316), fill="#8AA732")
+
+    top = 532 if cover else 384
+    title_end = fit_text(draw, slide["title"], top, 320, (108, 58), text, stroke=2)
+    fit_text(draw, slide["body"], title_end + 54, 1160 - title_end - 54,
+             (57, 39), secondary)
 
     draw.line((MARGIN, 1210, SIZE[0] - MARGIN, 1210), fill=rule, width=2)
-    footer = f"EDISI {date}"
-    if cover:
-        footer += "  /  ILUSTRASI AI"
-    draw.text((MARGIN, 1251), footer, font=typeface(29), fill=secondary, anchor="lt")
-    badge = AMBER if dark or position == 4 else "#E5EAF0"
+    draw.text((MARGIN, 1251), f"EDISI {date}", font=typeface(29), fill=secondary, anchor="lt")
+    badge = LIME if cover or position == 4 else "#E8E0F2"
     draw.rounded_rectangle((880, 1234, 992, 1293), radius=30, fill=badge)
     draw.text((936, 1264), f"{position}/4", font=typeface(31), fill=INK, anchor="mm")
     return image
@@ -133,7 +100,7 @@ def render_carousels(edition, output):
             raise ValueError(f"{slug} needs exactly four slides")
         for index, slide in enumerate(post["slides"], 1):
             try:
-                image = draw_slide(slide, index, date, slug)
+                image = draw_slide(slide, index, date)
             except ValueError as error:
                 raise ValueError(f"{slug}, slide {index}: {error}") from error
             with BytesIO() as buffer:
