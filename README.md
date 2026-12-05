@@ -4,7 +4,7 @@ Workflow editorial mingguan untuk mengubah berita properti terbaru menjadi paket
 
 | Mulai dari sini | Isi |
 | --- | --- |
-| [Edisi Gemini untuk editor](examples/live/edition.md) | Caption, empat PNG carousel, dan bukti sumber dari edisi 6 Desember 2026. [Run render otomatis](https://github.com/ilhmnra/rumah123-weekly-ig/actions/runs/47575422470) menghasilkan delapan PNG untuk dua post. |
+| [Edisi Gemini untuk editor](examples/live/edition.md) | Caption, empat PNG carousel, dan bukti sumber dari edisi 6 Desember 2026. [Arahan visual dan prompt foto](prompts/visual-art-direction.md) menjelaskan sampul serta cara mereproduksinya. |
 | [Uji cakupan otomatis](examples/live/scope-audit.md) | Dalam run yang sama, Gemini menahan klaim Jakarta dengan angka yang sama karena sumbernya berskala nasional. |
 | [Prompt ekstraksi](prompts/extract.txt) · [Prompt penulisan](prompts/draft.txt) · [Prompt review](prompts/review.txt) | Instruksi yang dipakai untuk membuat dan menilai contoh. |
 | [Edisi ChatGPT untuk replay](examples/edition.md) · [Rekaman replay](examples/recording.json) · [Keputusan editorial](examples/editorial-check.md) | Input, respons awal, dan contoh penahanan oleh editor setelah memeriksa draft KPR. |
@@ -16,7 +16,7 @@ Run live memakai Gemini 3.6 Flash setelah gangguan layanan pada percobaan dengan
 1. Ambil judul, URL, tanggal publikasi, dan ringkasan pendek dari RSS detikProperti dan indeks Kementerian PKP. Normalisasikan waktu ke WIB, saring tujuh hari terakhir, lalu urutkan kandidat berdasarkan relevansi, waktu, dan URL. Sematkan ID sumber setelah menormalkan URL dan membuang duplikat.
 2. Minta model memilih hingga dua peristiwa berbeda dan mengikat setiap fakta ke kutipan yang persis dari judul atau ringkasan. Kode mencocokkan kutipan, ID sumber, serta ekspresi angka dan satuan sebelum meneruskan fakta ke penulis.
 3. Minta model menulis caption dan empat slide. Tiap bagian yang memuat klaim menyimpan ID faktanya. Kode memeriksa struktur, referensi, dan angka. Panggilan AI terpisah memeriksa makna klaim, cakupan, periode, dan implikasi. Draft yang gagal diberi status `held` beserta alasan.
-4. Tulis `edition.md` untuk editor, `edition.json` untuk audit, dan `recording.json` untuk replay. Render empat PNG 1080 × 1350 untuk setiap draft berstatus `ready_for_editor`. Renderer memakai judul dan isi slide yang sudah diperiksa. Editor memutuskan apakah paket siap dipublikasikan.
+4. Tulis `edition.md` untuk editor, `edition.json` untuk audit, dan `recording.json` untuk replay. Render empat PNG 1080 × 1350 untuk setiap draft berstatus `ready_for_editor`. Renderer memilih ilustrasi sampul dari pustaka lokal dan menata judul serta isi slide yang sudah diperiksa. Editor memutuskan apakah paket siap dipublikasikan.
 
 Satu sumber yang gagal masih bisa menghasilkan edisi dari sumber lainnya. Edisi tanpa berita yang layak dan edisi ketika kedua sumber gagal punya status berbeda. Kegagalan API sementara dicoba ulang sekali. Respons yang tidak valid atau keputusan review yang tidak lengkap menahan draft.
 
@@ -38,7 +38,7 @@ Buka `dist/replay/edition.md` untuk membaca draft dan sumbernya. CI menjalankan 
 
 1. Tambahkan `GEMINI_API_KEY` sebagai [repository secret](https://github.com/ilhmnra/rumah123-weekly-ig/settings/secrets/actions).
 2. Dari tab **Actions**, pilih **Weekly property editorial edition** lalu **Run workflow**. Gunakan pilihan Gemini 3.6 Flash jika 3.8 Flash sedang gagal melayani permintaan. Centang **Run the additional national-to-Jakarta negative review** untuk meminta model mengulang uji cakupan pada contoh yang dikomit.
-3. Buka artefak **weekly-property-edition** pada run tersebut. PNG tiap post tersedia di `carousels/<event-id>/`. Jadwalnya setiap Senin pukul 07.17 WIB. Contoh pada repo juga dapat dibaca langsung saat signed out.
+3. Buka artefak **weekly-property-edition** pada run tersebut. PNG tiap post tersedia di `carousels/<event-id>/`. Workflow berjalan otomatis setiap Senin pukul 07.17 WIB. Pemicu manual tersedia untuk demo atau percobaan ulang. Contoh pada repo juga dapat dibaca langsung saat signed out.
 
 Untuk menjalankan dari terminal, set `GEMINI_API_KEY` di environment lalu gunakan perintah berikut. `GEMINI_MODEL` dapat dipakai untuk mengganti default `gemini-3.8-flash` sesuai akses proyek Google AI Studio.
 

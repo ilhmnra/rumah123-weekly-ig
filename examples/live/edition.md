@@ -6,6 +6,8 @@ Status **ready_for_editor**. [Run GitHub Actions](https://github.com/ilhmnra/rum
 
 ## Carousel 1080 × 1350
 
+Sampul memakai foto ilustrasi AI yang dipilih dari pustaka lokal. Teks dan angka berasal dari draft yang lolos review. [Arahan visual dan prompt foto](../../prompts/visual-art-direction.md)
+
 <img src="carousel/slide-01.png" width="214" alt="Slide 1. Bingung cari pembiayaan rumah?">
 <img src="carousel/slide-02.png" width="214" alt="Slide 2. Realisasi Kredit Program Perumahan nasional mencapai Rp32,05 triliun hingga 2 Desember 2026.">
 <img src="carousel/slide-03.png" width="214" alt="Slide 3. Angka nasional tidak menjamin persetujuan setiap pemohon.">
