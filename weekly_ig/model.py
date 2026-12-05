@@ -104,12 +104,14 @@ class Gemini:
             "generationConfig": {"responseMimeType": "application/json",
                                  "responseJsonSchema": SCHEMAS[stage]},
         }
+        if self.name == DEFAULT_MODEL:
+            body["generationConfig"]["thinkingConfig"] = {"thinkingLevel": "low"}
         request = Request(f"https://generativelanguage.googleapis.com/v1beta/models/{self.name}:generateContent",
                           data=json.dumps(body).encode("utf-8"),
                           headers={"Content-Type": "application/json", "x-goog-api-key": self.key})
-        for attempt in range(2):
+        for attempt, timeout in enumerate((60, 105)):
             try:
-                with self.opener(request, timeout=45) as response:
+                with self.opener(request, timeout=timeout) as response:
                     result = json.load(response)
                 candidates = result.get("candidates", [])
                 if not candidates or candidates[0].get("finishReason") != "STOP":
@@ -123,7 +125,10 @@ class Gemini:
                 error.close()
                 if attempt or error.code not in {429, 500, 502, 503, 504}:
                     raise ModelError(f"Gemini HTTP {error.code} during {stage}") from None
-            except (URLError, TimeoutError):
+            except TimeoutError:
+                if attempt:
+                    raise ModelError(f"Gemini timed out during {stage}") from None
+            except URLError:
                 if attempt:
                     raise ModelError(f"Gemini connection failed during {stage}") from None
             except (json.JSONDecodeError, TypeError, KeyError, AttributeError):

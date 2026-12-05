@@ -187,7 +187,9 @@ class EditorialTest(unittest.TestCase):
     def test_missing_reviewer_response_holds_post(self):
         recorded = responses()
         del recorded["review"]
-        entry = generate_edition(self.data, Replay(recorded))["posts"][0]
+        edition = generate_edition(self.data, Replay(recorded))
+        entry = edition["posts"][0]
+        self.assertEqual(edition["status"], "model_unavailable")
         self.assertEqual(entry["status"], "held")
         self.assertIn("missing", entry["issues"][0]["reason"])
 
@@ -218,7 +220,9 @@ class GeminiTest(unittest.TestCase):
         self.assertEqual(gateway.complete("extract", {}), natural_response)
         self.assertEqual(len(calls), 2)
         self.assertNotIn("test-key", calls[0].full_url)
-        self.assertEqual(json.loads(calls[0].data)["generationConfig"]["responseMimeType"], "application/json")
+        config = json.loads(calls[0].data)["generationConfig"]
+        self.assertEqual(config["responseMimeType"], "application/json")
+        self.assertEqual(config["thinkingConfig"], {"thinkingLevel": "low"})
 
     def test_permanent_401_is_not_retried_and_does_not_disclose_key(self):
         calls = []
@@ -233,11 +237,11 @@ class GeminiTest(unittest.TestCase):
     def test_timeouts_are_retried_at_most_once(self):
         calls = []
         def opener(request, timeout):
-            calls.append(request)
+            calls.append(timeout)
             raise TimeoutError("deadline")
-        with self.assertRaisesRegex(ModelError, "connection failed"):
+        with self.assertRaisesRegex(ModelError, "timed out during extract"):
             Gemini("test-key", opener=opener, pause=lambda seconds: None).complete("extract", {})
-        self.assertEqual(len(calls), 2)
+        self.assertEqual(calls, [60, 105])
 
     def test_rejects_missing_or_unexpected_schema_fields(self):
         for invalid in ({}, {"stories": [], "publish": True}, {"stories": "all"}):

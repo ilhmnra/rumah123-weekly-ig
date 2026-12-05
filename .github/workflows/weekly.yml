@@ -21,7 +21,7 @@ concurrency:
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,7 +34,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python -m weekly_ig generate --out dist/weekly
       - name: Check one deliberate scope change
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.check_scope }}
+        if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.check_scope }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python -m weekly_ig review-scope --edition examples/edition.json --out dist/weekly/scope-audit.json

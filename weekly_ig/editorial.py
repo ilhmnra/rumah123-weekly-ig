@@ -109,6 +109,7 @@ def review_posts(packets, model):
         raise
     except ModelError as error:
         return results + [{**packet, "status": "held", "stage": "review",
+                           "review_unavailable": True,
                            "issues": [issue("review", str(error))]} for packet in candidates]
     for packet in candidates:
         matches = [row for row in reviewed if row["event_id"] == packet["story"]["event_id"]]
@@ -160,7 +161,10 @@ def generate_edition(snapshot, model):
             packets.append({"story": story, "post": matches[0]})
     results = review_posts(packets, model)
     edition["posts"] = results
-    edition["status"] = "ready_for_editor" if any(row["status"] == "ready_for_editor" for row in results) else "held"
+    if any(row.get("review_unavailable") for row in results):
+        edition["status"] = "model_unavailable"
+    else:
+        edition["status"] = "ready_for_editor" if any(row["status"] == "ready_for_editor" for row in results) else "held"
     return edition
 
 
