@@ -1,52 +1,50 @@
 {
-  "run_url": "https://github.com/ilhmnra/rumah123-weekly-ig/actions/runs/47579301862",
-  "as_of": "2026-12-06T05:52:29.596759+07:00",
+  "run_url": "https://github.com/ilhmnra/rumah123-weekly-ig/actions/runs/47609416361",
+  "as_of": "2026-12-06T11:41:16.506960+07:00",
   "mode": "live_api",
   "model": "gemini-3.6-flash",
   "state": "ready_for_editor",
-  "source_errors": {
-    "detikProperti": "<urlopen error _ssl.c:994: The handshake operation timed out>"
-  },
+  "source_errors": {},
   "story": {
-    "event_id": "realisasi-kpp-desember-2026",
-    "title": "Realisasi Penyaluran Kredit Program Perumahan Capai Rp32,05 Triliun",
-    "rationale": "Informasi realisasi kredit pembiayaan perumahan nasional memberikan gambaran kejelasan dukungan pembiayaan publik bagi pencari rumah pertama.",
+    "event_id": "realisasi-kredit-program-perumahan-2026",
+    "title": "Capaian Realisasi Kredit Program Perumahan Nasional",
+    "rationale": "Penyaluran pembiayaan program perumahan menjadi indikator ketersediaan dukungan dana bagi calon pembeli rumah.",
     "facts": [
       {
-        "id": "realisasi-kpp-desember-2026:F1",
+        "id": "realisasi-kredit-program-perumahan-2026:F1",
         "source_id": "S1",
         "evidence": "Hingga 2 Desember 2026, Realisasi Penyaluran Kredit Program Perumahan Secara Nasional Capai Rp 32,05 Triliun",
-        "statement": "Realisasi penyaluran Kredit Program Perumahan secara nasional telah mencapai Rp32,05 triliun per 2 Desember 2026."
+        "statement": "Realisasi penyaluran Kredit Program Perumahan secara nasional mencapai Rp 32,05 triliun hingga 2 Desember 2026."
       }
     ]
   },
   "post": {
-    "event_id": "realisasi-kpp-desember-2026",
-    "caption": "Lagi cari rumah pertama dan bingung melihat berita pembiayaan? Per 2 Desember 2026, realisasi penyaluran Kredit Program Perumahan secara nasional mencapai Rp32,05 triliun. Tapi tenang, angka besar ini tidak otomatis menjamin persetujuan kredit setiap orang. Mana kriteria pembiayaan yang paling pas untuk situasi kamu saat ini? Yuk, diskusi di kolom komentar! #Rumah123 #RumahUntukSemua",
+    "event_id": "realisasi-kredit-program-perumahan-2026",
+    "caption": "Khawatir soal ketersediaan pembiayaan untuk rumah pertamamu? Berdasarkan data resmi, realisasi penyaluran Kredit Program Perumahan secara nasional mencapai Rp 32,05 triliun hingga 2 Desember 2026. Angka penyaluran kredit ini menunjukkan dukungan yang berjalan, tetapi bukan jaminan otomatis bahwa permohonan setiap orang pasti disetujui. Kamu bisa mulai dengan memeriksa syarat berkas dan kriteria program pembiayaan yang berlaku. Apakah kamu sedang mempersiapkan dokumen KPR bulan ini? #Rumah123 #RumahUntukSemua",
     "caption_fact_ids": [
-      "realisasi-kpp-desember-2026:F1"
+      "realisasi-kredit-program-perumahan-2026:F1"
     ],
     "slides": [
       {
-        "title": "Bingung Cari Rumah?",
-        "body": "Lagi wacana beli rumah pertama tapi bingung update angka pembiayaan perumahan?",
+        "title": "Ragu Pembiayaan Tersedia?",
+        "body": "Bagi yang merencanakan beli rumah, ketersediaan fasilitas pembiayaan sering jadi pertanyaan utama.",
         "fact_ids": []
       },
       {
-        "title": "Realisasi KPP Nasional",
-        "body": "Realisasi penyaluran Kredit Program Perumahan secara nasional mencapai Rp32,05 triliun per 2 Desember 2026.",
+        "title": "Capaian Penyaluran Kredit",
+        "body": "Realisasi penyaluran Kredit Program Perumahan secara nasional mencapai Rp 32,05 triliun hingga 2 Desember 2026.",
         "fact_ids": [
-          "realisasi-kpp-desember-2026:F1"
+          "realisasi-kredit-program-perumahan-2026:F1"
         ]
       },
       {
-        "title": "Relevansi Bagi Kamu",
-        "body": "Angka nasional ini adalah total penyaluran kredit, bukan jaminan persetujuan otomatis untuk setiap individu.",
+        "title": "Relevansi Bagi Pencari Rumah",
+        "body": "Penyaluran kredit ini mencerminkan program yang berjalan, namun persetujuan KPR tetap tergantung kelayakan tiap calon debitur.",
         "fact_ids": []
       },
       {
-        "title": "Langkah Kamu",
-        "body": "Coba cek kriteria dan syarat program pembiayaan yang sesuai dengan profil finansial kamu.",
+        "title": "Cek Langkah Berikutnya",
+        "body": "Kamu bisa memeriksa program perumahan mana yang sesuai dengan profil keuangan dan kebutuhanmu saat ini.",
         "fact_ids": []
       }
     ]
@@ -64,7 +62,7 @@
     }
   ],
   "review": {
-    "event_id": "realisasi-kpp-desember-2026",
+    "event_id": "realisasi-kredit-program-perumahan-2026",
     "verdict": "pass",
     "issues": []
   }

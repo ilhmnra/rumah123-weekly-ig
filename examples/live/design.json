@@ -1,10 +1,10 @@
 {
-  "run_url": "https://github.com/ilhmnra/rumah123-weekly-ig/actions/runs/47579301862",
-  "as_of": "2026-12-06T05:52:29.596759+07:00",
+  "run_url": "https://github.com/ilhmnra/rumah123-weekly-ig/actions/runs/47609416361",
+  "as_of": "2026-12-06T11:41:16.506960+07:00",
   "model": "gemini-3.6-flash",
   "designs": [
     {
-      "event_id": "realisasi-kpp-desember-2026",
+      "event_id": "rencana-kpr-kelas-menengah",
       "slides": [
         {
           "motif": "portal",
@@ -14,16 +14,47 @@
         },
         {
           "motif": "grid",
+          "anchor": "right",
+          "scale": "compact",
+          "emphasis": []
+        },
+        {
+          "motif": "contours",
           "anchor": "left",
+          "scale": "wide",
+          "emphasis": []
+        },
+        {
+          "motif": "path",
+          "anchor": "center",
+          "scale": "compact",
+          "emphasis": []
+        }
+      ],
+      "origin": "fallback",
+      "reason": "Emphasis is not an exact, complete figure from slide 2."
+    },
+    {
+      "event_id": "realisasi-kredit-program-perumahan-2026",
+      "slides": [
+        {
+          "motif": "portal",
+          "anchor": "left",
+          "scale": "wide",
+          "emphasis": []
+        },
+        {
+          "motif": "grid",
+          "anchor": "right",
           "scale": "compact",
           "emphasis": [
-            "Rp32,05 triliun"
+            "Rp 32,05 triliun"
           ]
         },
         {
           "motif": "contours",
-          "anchor": "right",
-          "scale": "compact",
+          "anchor": "left",
+          "scale": "wide",
           "emphasis": []
         },
         {

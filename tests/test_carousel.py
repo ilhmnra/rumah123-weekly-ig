@@ -75,11 +75,12 @@ class CarouselTest(unittest.TestCase):
     def test_partial_number_falls_back_without_changing_the_approved_wording(self):
         post = self.edition["post"]
         slides = default_slides(post)
-        slides[1]["emphasis"] = ["Rp32,05"]
+        complete = slides[1]["emphasis"][0]
+        slides[1]["emphasis"] = [complete.rsplit(" ", 1)[0]]
         design = plan_carousels(self.edition, DesignModel([{"event_id": post["event_id"], "slides": slides}]))
         result = design["designs"][0]
         self.assertEqual(result["origin"], "fallback")
-        self.assertEqual(result["slides"][1]["emphasis"], ["Rp32,05 triliun"])
+        self.assertEqual(result["slides"][1]["emphasis"], [complete])
         self.assertIn("exact, complete figure", result["reason"])
 
     def test_numeric_emphasis_requires_a_compact_supporting_motif(self):
