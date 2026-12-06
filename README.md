@@ -5,6 +5,7 @@ This weekly editorial workflow turns recent property news into Indonesian Instag
 | Start here | What you will find |
 | --- | --- |
 | [Generated Instagram post](examples/live/edition.md) | The original Indonesian caption, four Swiss/Bauhaus-inspired PNGs, and source evidence. The [verified run](https://github.com/ilhmnra/rumah123-weekly-ig/actions/runs/47609416361) produced eight PNGs across two posts. |
+| [Workflow diagram](#workflow-diagram) | How a weekly edition moves from news collection to reviewed PNGs, with paths for held drafts and fallback layouts. |
 | [Gemini design specification](examples/live/design.json) | The composition choices for the featured post and the fallback used when the selected number in a second post did not match the approved copy. |
 | [Scope check](examples/live/scope-audit.md) | In a separate test, Gemini rejected a claim that assigned a national credit figure to Jakarta. |
 | [Extraction prompt](prompts/extract.txt) · [Writing prompt](prompts/draft.txt) · [Review prompt](prompts/review.txt) · [Design prompt](prompts/design.txt) | The exact instructions for each stage. |
@@ -12,6 +13,26 @@ This weekly editorial workflow turns recent property news into Indonesian Instag
 | [Offline replay](examples/edition.md) · [Recorded model responses](examples/recording.json) · [Editorial notes](examples/editorial-check.md) | Recorded inputs and the decision to hold a KPR draft after checking the full article. |
 
 Run live memakai Gemini 3.6 Flash setelah gangguan layanan pada percobaan dengan 3.8 Flash. Edisi replay merekam respons ChatGPT atas berita aktual dan bisa diperiksa tanpa kredensial. [Run Gemini](https://github.com/ilhmnra/rumah123-weekly-ig/actions/runs/47573782499) · [Prompt edisi replay](https://github.com/ilhmnra/rumah123-weekly-ig/tree/79c4247/prompts)
+
+## Workflow diagram
+
+```mermaid
+flowchart TD
+    start["Monday 07.17 WIB or manual dispatch"] --> sources["Fetch and shortlist recent property news"]
+    sources --> extract["Gemini extracts claims and source references"]
+    extract --> evidence["Python verifies quotes, references, and numbers"]
+    evidence --> write["Gemini drafts the caption and four slides"]
+    write --> review{"Python validation and Gemini fact-check"}
+    review -->|Held| held["Record the disputed claim and reason"]
+    review -->|Ready for editor| design{"Gemini specifies the carousel composition"}
+    design -->|Valid| render["Pillow renders four PNGs"]
+    design -->|Invalid or unavailable| fallback["Log and use the fallback layout"]
+    fallback --> render
+    render --> report["Upload the edition, design record, and available PNGs"]
+    held --> report
+```
+
+The separate scope test checks whether the reviewer flags a national figure recast as a Jakarta figure. Offline replay reruns the editorial decisions from recorded responses without an API key. [Scope test](examples/live/scope-audit.md) · [Replay instructions](#jalankan-replay)
 
 ## Cara kerja
 
