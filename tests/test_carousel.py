@@ -82,6 +82,16 @@ class CarouselTest(unittest.TestCase):
         self.assertEqual(result["slides"][1]["emphasis"], ["Rp32,05 triliun"])
         self.assertIn("exact, complete figure", result["reason"])
 
+    def test_numeric_emphasis_requires_a_compact_supporting_motif(self):
+        post = self.edition["post"]
+        slides = default_slides(post)
+        slides[1]["scale"] = "wide"
+        design = plan_carousels(self.edition, DesignModel([{"event_id": post["event_id"], "slides": slides}]))
+        result = design["designs"][0]
+        self.assertEqual(result["origin"], "fallback")
+        self.assertEqual(result["slides"][1]["scale"], "compact")
+        self.assertIn("compact supporting motif", result["reason"])
+
     def test_model_error_falls_back_and_held_posts_do_not_call_the_model(self):
         model = DesignModel(ModelError("Temporary design timeout"))
         design = plan_carousels(self.edition, model)

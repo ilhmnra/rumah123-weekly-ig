@@ -6,7 +6,7 @@ from .model import ModelError, SCHEMAS, check_schema
 DESIGN_ITEM = SCHEMAS["design"]["properties"]["designs"]["items"]
 DEFAULT_LAYOUT = (
     ("portal", "center", "wide"),
-    ("grid", "right", "wide"),
+    ("grid", "right", "compact"),
     ("contours", "left", "wide"),
     ("path", "center", "compact"),
 )
@@ -51,6 +51,8 @@ def resolve_design(post, designs, failure=None):
             if item["emphasis"] and (index != 1 or item["emphasis"][0] not in
                                      approved_numbers(post["slides"][index]["body"])):
                 raise ModelError("Emphasis is not an exact, complete figure from slide 2.")
+            if item["emphasis"] and item["scale"] != "compact":
+                raise ModelError("A highlighted figure requires a compact supporting motif.")
         return {**candidate, "origin": matches[0].get("origin", "gemini")}
     except ModelError as error:
         return {"event_id": slug, "slides": default_slides(post),

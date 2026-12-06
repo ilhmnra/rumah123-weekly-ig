@@ -6,7 +6,7 @@
 | CTA biru, pil rumah123.com, dan tagar putih dari potongan referensi pengguna | Posisi dan skala motif |
 | Gradasi navy–biru, aksen emas, dan tipografi Plus Jakarta Sans untuk isi | Satu angka lengkap yang diberi penekanan pada slide fakta, jika tersedia |
 
-Referensi Rumah123 menentukan struktur header dan footer. Referensi carousel Juju dan contoh infografik menentukan ritme empat slide. Setiap slide menjalankan satu fungsi dan punya satu titik fokus. Gradien, tekstur, garis, dan bentuk digambar dengan Pillow. Angka yang muncul pada slide tetap berasal dari naskah yang lolos review.
+Referensi Rumah123 menentukan header dan footer. Grid enam kolom dan tipografi rata kiri mengambil prinsip Swiss. Bentuk Bauhaus memberi tiap slide satu komposisi utama dengan bidang yang saling mengimbangi dan ruang negatif yang terlihat. Renderer menempatkan geometri sesudah area baca. Ketika angka menjadi fokus, motif memakai skala lebih kecil dan angka tetap berasal dari naskah yang lolos review. [Swiss Style](https://www.nb.admin.ch/en/the-international-style-1950-1970) · [Tipografi dan grid Bauhaus](https://www.moma.org/collection/works/5101/)
 
 Logo, slogan, dan rangkaian CTA dipisahkan dari latar gambar referensi untuk diposisikan ulang. Plus Jakarta Sans dipakai untuk judul dan isi yang berubah karena file font kampanye tidak tersedia. [Sumber font](https://github.com/tokotype/PlusJakartaSans) · [Lisensi SIL OFL](PlusJakartaSans-OFL.txt)
 

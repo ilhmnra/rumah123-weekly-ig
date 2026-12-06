@@ -19,7 +19,10 @@ BLUE = "#2851A3"
 GOLD = "#FFC233"
 WHITE = "#F7FAFF"
 SECONDARY = "#DEE9F6"
-ANCHORS = {"left": 366, "center": 540, "right": 714}
+COBALT = "#3568C3"
+SKY = "#83AFEF"
+GUTTER = 24
+ANCHORS = {"left": 0, "center": .5, "right": 1}
 
 
 @lru_cache(maxsize=48)
@@ -53,18 +56,22 @@ def wrap(draw, text, font, width):
     return "\n".join([*lines, current])
 
 
-def fit_text(draw, text, top, max_height, sizes, color, weight, alignment="center"):
+def grid_width(columns):
+    return round((TEXT_WIDTH + GUTTER) * columns / 6) - GUTTER
+
+
+def fit_text(draw, text, top, max_height, sizes, color, weight, columns=6):
+    width = grid_width(columns)
     for size in range(sizes[0], sizes[1] - 1, -2):
         font = typeface(size, weight)
         spacing = max(4, size // 8)
-        lines = wrap(draw, text, font, TEXT_WIDTH)
+        lines = wrap(draw, text, font, width)
         left, upper, right, lower = draw.multiline_textbbox(
-            (0, 0), lines, font=font, spacing=spacing, align=alignment,
+            (0, 0), lines, font=font, spacing=spacing,
         )
-        if right - left <= TEXT_WIDTH and lower - upper <= max_height:
-            x = MARGIN if alignment == "left" else (SIZE[0] - (right - left)) // 2
-            draw.multiline_text((x - left, top - upper), lines, font=font,
-                                fill=color, spacing=spacing, align=alignment)
+        if right - left <= width and lower - upper <= max_height:
+            draw.multiline_text((MARGIN - left, top - upper), lines, font=font,
+                                fill=color, spacing=spacing)
             return top + lower - upper
     raise ValueError("Slide copy does not fit at a readable size")
 
@@ -80,95 +87,89 @@ def background(position, anchor):
     gradient = Image.linear_gradient("L").resize(SIZE)
     image = ImageOps.colorize(gradient, NAVY, end)
     light = Image.new("L", (270, 338))
-    cx = anchor // 4
-    ImageDraw.Draw(light).ellipse((cx - 100, 153, cx + 100, 289), fill=130)
+    cx = 62 + round(anchor * 146)
+    ImageDraw.Draw(light).ellipse((cx - 100, 153, cx + 100, 289), fill=99)
     glow = light.filter(ImageFilter.GaussianBlur(37)).resize(SIZE, Image.Resampling.BILINEAR)
     image.paste(BLUE, (0, 0, *SIZE), glow)
     return Image.blend(image, grain(), 0.014)
 
 
-def portal(draw, x, scale):
-    for index in range(7):
-        width = (736 - index * 86) * scale
-        top = 18 + index * 37
-        left, right = x - width / 2, x + width / 2
-        draw.rounded_rectangle((left, top, right, 615), radius=round(width * .42),
-                               fill=(47, 88, 165, 32) if index < 6 else (255, 194, 51, 34),
-                               outline=(255, 194, 51, 224) if index == 5 else (125, 177, 255, 100),
-                               width=4 if index == 5 else 2)
-    draw.line((0, 468, SIZE[0], 468), fill=(125, 177, 255, 72), width=2)
+def arch(draw, x, y, width, bottom, fill):
+    draw.pieslice((x, y, x + width, y + width), 180, 360, fill=fill)
+    draw.rectangle((x, y + width / 2, x + width, bottom), fill=fill)
 
 
-def grid(draw, x, scale):
-    for index in range(1, 9):
-        y = 35 + index * 51
-        draw.line((x - 480 * scale, y, x + 480 * scale, y - 50),
-                  fill=(150, 190, 255, 57), width=2)
-        v = (index - 4.5) * 108 * scale
-        draw.line((x + v - 70, 40, x + v + 95, 485), fill=(150, 190, 255, 57), width=2)
-    unit = 155 * scale
-    outline = [(x - 2 * unit, 144), (x + 1.6 * unit, 106), (x + 2.15 * unit, 324),
-               (x + .35 * unit, 343), (x + .6 * unit, 416), (x - 1.72 * unit, 441),
-               (x - 2 * unit, 144)]
-    draw.polygon(outline, fill=(40, 81, 163, 72))
-    draw.line(outline, fill=(176, 210, 255, 210), width=4, joint="curve")
-    draw.line((x - .96 * unit, 135, x - .8 * unit, 286, x + 1.97 * unit, 258),
-              fill=(255, 194, 51, 209), width=5, joint="curve")
-    draw.line((x - 1.87 * unit, 299, x - .8 * unit, 286, x - .55 * unit, 427),
-              fill=(176, 210, 255, 165), width=4, joint="curve")
+def portal(draw, x, width, height):
+    floor = height - 28
+    span = min(width * .55, height * .83)
+    draw.rectangle((x, floor - height * .37, x + width, floor), fill=BLUE)
+    draw.rectangle((x + width * .79, floor - height * .63, x + width, floor), fill=COBALT)
+    doorway = x + width * .18
+    arch(draw, doorway, 12, span, floor, GOLD)
+    edge = span * .23
+    arch(draw, doorway + edge, 12 + edge, span - edge * 2, floor, (0, 0, 0, 0))
+    draw.line((x, floor + 1, x + width, floor + 1), fill=SKY, width=3)
 
 
-def contours(draw, x, scale):
-    for index in range(10):
-        radius = (157 + index * 39) * scale
-        cx = x + (index - 4) * 19
-        cy = 296 - index * 9
-        bounds = (cx - radius, cy - radius * .47, cx + radius, cy + radius * .47)
-        draw.ellipse(bounds, outline=(109, 163, 248, 118 - index * 6), width=3)
-        if index == 5:
-            draw.arc(bounds, 197, 354, fill=(255, 194, 51, 235), width=5)
-    draw.ellipse((x - 10, 261, x + 10, 281), fill=(255, 194, 51, 245))
+def grid(draw, x, width, height):
+    top = height * .24
+    bottom = height * .85
+    split = x + width * .58
+    divider = top + (bottom - top) * .53
+    draw.rectangle((x, top, x + width, bottom), fill=BLUE)
+    draw.rectangle((split, top, x + width, divider), fill=COBALT)
+    draw.rectangle((x, divider, split, bottom), fill=(0, 0, 0, 0))
+    draw.line((x, bottom, x, top, split, top, split, bottom, x + width, bottom),
+              fill=SKY, width=7, joint="curve")
+    draw.line((x, divider, x + width, divider), fill=SKY, width=7)
+    draw.rectangle((x + width * .085, top + (divider - top) * .42,
+                    x + width * .26, top + (divider - top) * .58), fill=GOLD)
 
 
-def route(draw, x, scale):
-    offset = 308 * scale
-    for index in range(-4, 5):
-        shift = index * 30 * scale
-        points = [(x - offset + shift, 526), (x - offset + shift, 342),
-                  (x - offset * .67 + shift, 269), (x + shift, 269),
-                  (x + offset * .66 + shift, 198), (x + offset * .66 + shift, 83)]
-        draw.line(points, fill=(255, 194, 51, 232) if index == 0 else (120, 177, 255, 83),
-                  width=5 if index == 0 else 2, joint="curve")
-    end = x + offset * .66
-    draw.ellipse((end - 22, 61, end + 22, 105), fill=(255, 194, 51, 50))
-    draw.ellipse((end - 9, 74, end + 9, 92), fill=(255, 194, 51, 255))
+def contours(draw, x, width, height):
+    size = min(width * .73, height * .94)
+    left = x + width - size
+    top = (height - size) / 2
+    box = (left, top, left + size, top + size)
+    draw.rectangle((x, top + size * .47, left + size * .5, top + size * .74), fill=BLUE)
+    draw.pieslice(box, 180, 360, fill=COBALT)
+    draw.pieslice(box, 0, 180, fill=SKY)
+    cut = size * .54
+    shift = size * .33
+    draw.ellipse((left + shift, top + (size - cut) / 2,
+                  left + shift + cut, top + (size + cut) / 2), fill=(0, 0, 0, 0))
+    dot = size * .08
+    cx, cy = left + shift + cut / 2, top + size / 2
+    draw.ellipse((cx - dot, cy - dot, cx + dot, cy + dot), fill=GOLD)
+
+
+def route(draw, x, width, height):
+    lower = height * .77
+    upper = height * .26
+    middle = x + width * .56
+    target = x + width * .90
+    thickness = max(30, round(height * .19))
+    draw.line((x, lower, middle, lower, target, upper), fill=COBALT,
+              width=thickness, joint="curve")
+    draw.line((x, lower, middle, lower, target, upper), fill=SKY, width=6, joint="curve")
+    draw.rectangle((x, lower - thickness / 2, x + thickness * .75, lower + thickness / 2), fill=SKY)
+    radius = min(thickness * .60, width * .09)
+    draw.ellipse((target - radius, upper - radius, target + radius, upper + radius), fill=GOLD)
 
 
 MOTIFS = {"portal": portal, "grid": grid, "contours": contours, "path": route}
 
 
-def draw_slide(slide, position, date, layout):
-    anchor = ANCHORS[layout["anchor"]]
-    image = background(position, anchor)
-    motif = Image.new("RGBA", (SIZE[0], 526))
-    MOTIFS[layout["motif"]](ImageDraw.Draw(motif), anchor, 1 if layout["scale"] == "wide" else .78)
-    image.paste(motif, (0, 660), motif)
-    add_brand(image, "brand-lockup.png", 294, 76)
-    add_brand(image, "campaign-line.png", 818, 176)
-    add_brand(image, "campaign-footer.png", 962, 1231)
+def draw_copy(image, slide, position, emphasis):
     draw = ImageDraw.Draw(image)
-    draw.text((MARGIN, 1194), f"EDISI {date}", font=typeface(23, 500), fill=SECONDARY, anchor="lt")
-    draw.text((SIZE[0] - MARGIN, 1194), f"{position:02} / 04", font=typeface(23, 600),
-              fill=SECONDARY, anchor="rt")
-    align = "left" if position == 3 and layout["anchor"] == "right" else "center"
     title_size = (98, 74, 82, 88)[position - 1]
-    end = fit_text(draw, slide["title"], 312, 205, (title_size, 52), WHITE, 700, align)
-    top = end + 27
+    end = fit_text(draw, slide["title"], 321, 208, (title_size, 52), WHITE, 750)
+    top = end + 29
     body = slide["body"]
-    if layout["emphasis"]:
+    if emphasis:
         proof = image.copy()
         copy = ImageDraw.Draw(proof)
-        focus = layout["emphasis"][0]
+        focus = emphasis[0]
         before, after = body.split(focus, 1)
         punctuation = re.match(r"[.,!?;:]+", after)
         if punctuation:
@@ -177,14 +178,38 @@ def draw_slide(slide, position, date, layout):
         try:
             cursor = top
             if before.strip():
-                cursor = fit_text(copy, before.strip(), cursor, 115, (44, 34), SECONDARY, 500) + 12
+                cursor = fit_text(copy, before.strip(), cursor, 122, (43, 35), SECONDARY, 500, 5) + 13
             cursor = fit_text(copy, focus, cursor, 140, (126, 66), GOLD, 750) + 15
             if after.strip():
-                fit_text(copy, after.strip(), cursor, 768 - cursor, (44, 34), SECONDARY, 500)
-            return proof
+                cursor = fit_text(copy, after.strip(), cursor, 775 - cursor, (43, 35), SECONDARY, 500, 5)
+            return proof, cursor
         except ValueError:
             pass
-    fit_text(draw, body, top, 711 - top, (51, 37), SECONDARY, 500, align)
+    try:
+        end = fit_text(draw, body, top, 730 - top, (51, 39), SECONDARY, 500, 5)
+    except ValueError:
+        end = fit_text(draw, body, top, 730 - top, (51, 37), SECONDARY, 500)
+    return image, end
+
+
+def draw_slide(slide, position, date, layout):
+    anchor = ANCHORS[layout["anchor"]]
+    image, end = draw_copy(background(position, anchor), slide, position, layout["emphasis"])
+    top = max(641, end + 46)
+    height = 1163 - top
+    width = grid_width(5 if layout["scale"] == "wide" else 4)
+    x = MARGIN + round((TEXT_WIDTH - width) * anchor)
+    art = Image.new("RGBA", (SIZE[0], height))
+    MOTIFS[layout["motif"]](ImageDraw.Draw(art), x, width, height)
+    image.paste(art, (0, top), art)
+    add_brand(image, "brand-lockup.png", 294, 76)
+    add_brand(image, "campaign-line.png", 818, 176)
+    add_brand(image, "campaign-footer.png", 962, 1231)
+    draw = ImageDraw.Draw(image)
+    draw.line((MARGIN, 1180, SIZE[0] - MARGIN, 1180), fill="#7296CB", width=2)
+    draw.text((MARGIN, 1195), f"EDISI {date}", font=typeface(23, 500), fill=SECONDARY, anchor="lt")
+    draw.text((SIZE[0] - MARGIN, 1195), f"{position:02} / 04", font=typeface(23, 600),
+              fill=SECONDARY, anchor="rt")
     return image
 
 
