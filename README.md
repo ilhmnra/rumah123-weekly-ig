@@ -1,15 +1,15 @@
 # Rumah123 Weekly IG Post Generator
 
-Workflow editorial mingguan untuk mengubah berita properti terbaru menjadi paket Instagram berbahasa Indonesia bagi pencari rumah pertama. Setiap edisi dapat menghasilkan hingga dua caption dan empat gambar carousel per post, lengkap dengan naskah, bukti sumber, dan keputusan review.
+This weekly editorial workflow turns recent property news into Indonesian Instagram posts for first-time homebuyers. Gemini extracts and reviews claims, writes the caption and slides, and chooses the visual composition. Python/Pillow renders four PNGs per approved post with the original campaign assets. GitHub Actions runs every Monday at 07.17 WIB and delivers up to two posts for editorial review.
 
-| Mulai dari sini | Isi |
+| Start here | What you will find |
 | --- | --- |
-| [Edisi Gemini untuk editor](examples/live/edition.md) | Caption, empat PNG carousel dengan geometri Swiss/Bauhaus, dan bukti sumber dari edisi 6 Desember 2026. [Run render otomatis](https://github.com/ilhmnra/rumah123-weekly-ig/actions/runs/47609416361) menghasilkan delapan PNG untuk dua post. |
-| [Spesifikasi desain Gemini](examples/live/design.json) | Pilihan komposisi untuk post KPP dan catatan fallback ketika penekanan angka pada draft lain tidak lengkap. |
-| [Uji cakupan otomatis](examples/live/scope-audit.md) | Dalam run yang sama, Gemini menahan klaim Jakarta dengan angka yang sama karena sumbernya berskala nasional. |
-| [Prompt ekstraksi](prompts/extract.txt) · [Prompt penulisan](prompts/draft.txt) · [Prompt review](prompts/review.txt) · [Prompt komposisi](prompts/design.txt) | Instruksi yang dipakai untuk membuat, menilai, dan mendesain carousel. |
-| [Identitas visual](assets/carousel/README.md) | Komponen kampanye yang tetap dan keputusan visual yang dipilih Gemini. |
-| [Edisi ChatGPT untuk replay](examples/edition.md) · [Rekaman replay](examples/recording.json) · [Keputusan editorial](examples/editorial-check.md) | Input, respons awal, dan contoh penahanan oleh editor setelah memeriksa draft KPR. |
+| [Generated Instagram post](examples/live/edition.md) | The original Indonesian caption, four Swiss/Bauhaus-inspired PNGs, and source evidence. The [verified run](https://github.com/ilhmnra/rumah123-weekly-ig/actions/runs/47609416361) produced eight PNGs across two posts. |
+| [Gemini design specification](examples/live/design.json) | The composition choices for the featured post and the fallback used when the selected number in a second post did not match the approved copy. |
+| [Scope check](examples/live/scope-audit.md) | In a separate test, Gemini rejected a claim that assigned a national credit figure to Jakarta. |
+| [Extraction prompt](prompts/extract.txt) · [Writing prompt](prompts/draft.txt) · [Review prompt](prompts/review.txt) · [Design prompt](prompts/design.txt) | The exact instructions for each stage. |
+| [Visual system](assets/carousel/README.md) | The fixed campaign components and the composition choices Gemini can make. |
+| [Offline replay](examples/edition.md) · [Recorded model responses](examples/recording.json) · [Editorial notes](examples/editorial-check.md) | Recorded inputs and the decision to hold a KPR draft after checking the full article. |
 
 Run live memakai Gemini 3.6 Flash setelah gangguan layanan pada percobaan dengan 3.8 Flash. Edisi replay merekam respons ChatGPT atas berita aktual dan bisa diperiksa tanpa kredensial. [Run Gemini](https://github.com/ilhmnra/rumah123-weekly-ig/actions/runs/47573782499) · [Prompt edisi replay](https://github.com/ilhmnra/rumah123-weekly-ig/tree/79c4247/prompts)
 
